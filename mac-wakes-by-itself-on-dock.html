@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac wakes up by itself on a dock: how to see why, and what to turn off (2026)</title>
+  <meta name="description" content="Your Mac on a dock wakes on its own, or will not stay asleep, and the monitors flash on. How to see what woke it and what keeps it awake with pmset, the settings that cause it, what to try with the dock, and why a window app does not fix it.">
+  <link rel="canonical" href="https://manydisplays.com/mac-wakes-by-itself-on-dock.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac wakes up by itself on a dock">
+  <meta property="og:description" content="How to see what woke it with pmset, the settings that cause it, and what to try with the dock.">
+  <meta property="og:url" content="https://manydisplays.com/mac-wakes-by-itself-on-dock.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "How do I see what woke my Mac?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Run pmset -g log | grep -i wake in Terminal. The pmset manual describes pmset -g log as a history of sleeps, wakes and other power management events. The wake lines include what macOS recorded as the reason."}},
+      {"@type": "Question", "name": "How do I see what is keeping my Mac awake?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Run pmset -g assertions. It lists which processes are currently asking the system or the display not to sleep, by name."}},
+      {"@type": "Question", "name": "Which settings can wake a Mac on a dock?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Wake for network access (womp in pmset, which the manual calls the same as Wake for network access in System Settings), Power Nap, and on supported Macs proximity wake from your other Apple devices. Devices on the dock, such as a keyboard or mouse, can also wake it."}},
+      {"@type": "Question", "name": "Does Many Displays stop the Mac waking?",
+       "acceptedAnswer": {"@type": "Answer", "text": "No. It does not change sleep or wake. If each wake shuffles your windows, it puts them back once the displays are stable, but it cannot stop the wakes."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac wakes up by itself on a dock</h1>
+      <p class="updated">29 November 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You put the Mac to sleep on its dock, and a minute later the monitors light up again. Or it never really sleeps, or it wakes in the night and you find the windows shuffled in the morning. Questions like this keep coming up, including one on r/mac this month about a MacBook Air that randomly wakes on a Thunderbolt dock. The good news is that macOS logs why it woke. This page shows how to read that, the settings that cause it, what to try with the dock, and why a window app is not the fix.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#log">See what woke the Mac</a></li>
+          <li><a href="#awake">See what keeps it awake</a></li>
+          <li><a href="#settings">Settings that wake it</a></li>
+          <li><a href="#dock">What to try with the dock</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="log">See what woke the Mac</h2>
+      <p>The pmset manual describes <code>pmset -g log</code> as a history of sleeps, wakes and other power management events, meant for admin and debugging. It is long, so filter it:</p>
+<pre><code>pmset -g log | grep -i wake</code></pre>
+      <p>Each wake line has a time and what macOS recorded as the reason. Look at the times that match the wakes you noticed. A reason that names a USB or Thunderbolt device points at something on the dock. A network reason points at the settings below. Some lines say "DarkWake": macOS uses that name for a wake with the screens off.</p>
+
+      <h2 id="awake">See what keeps it awake</h2>
+      <p>If the Mac never sleeps at all, the question is different: something is holding it awake. This command lists what is asking the system or the display not to sleep, by process name:</p>
+<pre><code>pmset -g assertions</code></pre>
+      <p>Look under "Listed by owning process" for entries like PreventUserIdleSystemSleep or PreventUserIdleDisplaySleep. Quitting the app named there usually lets the Mac sleep again.</p>
+
+      <h2 id="settings">Settings that wake it</h2>
+      <p>Run <code>pmset -g</code> to see the current values. The pmset manual describes these:</p>
+      <ul>
+        <li><strong>womp.</strong> Wake on Ethernet magic packet, which the manual says is the same as "Wake for network access" in System Settings. A dock with Ethernet makes this one more likely to matter. Turn off "Wake for network access" in System Settings → Energy, or Battery → Options on a laptop.</li>
+        <li><strong>powernap.</strong> Power Nap on supported Macs, which lets the Mac do some work while asleep. It is in the same Energy or Battery settings.</li>
+        <li><strong>proximitywake.</strong> On supported systems, wake from sleep based on the proximity of devices using the same iCloud account.</li>
+      </ul>
+      <p>Change one at a time and watch the log for a day, so you know which one it was.</p>
+
+      <h2 id="dock">What to try with the dock</h2>
+      <ul>
+        <li><strong>Unplug devices one at a time.</strong> A keyboard, mouse or other USB device on the dock can wake the Mac. If the wake reason names a device, start with that one.</li>
+        <li><strong>Update the dock's firmware.</strong> Check the dock maker's site and the release notes for sleep or wake fixes. Related dock checks are in <a href="monitors-not-waking-behind-dock-mac.html">monitors do not wake behind a dock</a>.</li>
+        <li><strong>Try another host port.</strong> A failing port on the dock can look like a power problem. Move the Mac to the dock's other host port if it has one.</li>
+        <li><strong>Test without the dock.</strong> If the Mac sleeps fine on its own, the dock or something behind it is the cause.</li>
+      </ul>
+      <p>More on docks and monitors is in <a href="macbook-dock-home-office-monitor-layouts.html">a MacBook, a dock and different monitors</a> and <a href="fix-windows-moving-after-sleep.html">every fix for windows moving after sleep</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not stop the wakes. Many Displays does not change sleep, wake or power settings, and it holds no sleep assertion of its own.</p>
+      <p>What it does is limit the damage. Every wake where the monitors reconnect can shuffle windows, and a Mac that wakes several times a night can leave a mess in the morning. Many Displays freezes saving whenever the Mac or the displays sleep, so none of those half-woken states is recorded, and once the displays have been stable for a few seconds it puts the arrangement, resolution and every window back.</p>
+      <p>Where it does not help:</p>
+      <ul>
+        <li><strong>The wake itself.</strong> Only the settings and the dock checks above can stop it.</li>
+        <li><strong>Battery or heat from a Mac that never sleeps.</strong> That needs <code>pmset -g assertions</code>, not a window app.</li>
+      </ul>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How do I see what woke my Mac?</summary>
+          <p>Run pmset -g log | grep -i wake in Terminal. The pmset manual describes pmset -g log as a history of sleeps, wakes and other power management events. The wake lines include what macOS recorded as the reason.</p>
+        </details>
+        <details>
+          <summary>How do I see what is keeping my Mac awake?</summary>
+          <p>Run pmset -g assertions. It lists which processes are currently asking the system or the display not to sleep, by name.</p>
+        </details>
+        <details>
+          <summary>Which settings can wake a Mac on a dock?</summary>
+          <p>Wake for network access (womp in pmset, which the manual calls the same as Wake for network access in System Settings), Power Nap, and on supported Macs proximity wake from your other Apple devices. Devices on the dock, such as a keyboard or mouse, can also wake it.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays stop the Mac waking?</summary>
+          <p>No. It does not change sleep or wake. If each wake shuffles your windows, it puts them back once the displays are stable, but it cannot stop the wakes.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
