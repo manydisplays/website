@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPad as a second Mac display (Sidecar): keeping your windows when it disconnects (2026)</title>
+  <meta name="description" content="Sidecar turns an iPad into a second screen for your Mac. What Apple says it needs, what it does and does not document about windows when the session ends, how to bring windows back, and what is untested with Many Displays.">
+  <link rel="canonical" href="https://manydisplays.com/ipad-sidecar-second-display-mac-windows.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="iPad as a second Mac display (Sidecar): keeping your windows when it disconnects">
+  <meta property="og:description" content="What Apple says Sidecar needs, what it does not document, and how to bring windows back.">
+  <meta property="og:url" content="https://manydisplays.com/ipad-sidecar-second-display-mac-windows.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "What does Sidecar need?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Apple lists macOS Catalina or later and iPadOS 13 or later on supported models, both devices signed in to the same Apple Account with two-factor authentication, and for wireless use Bluetooth, Wi-Fi and Handoff on with the devices within 10 meters (30 feet). A USB cable also works and keeps the iPad charged."}},
+      {"@type": "Question", "name": "What happens to windows on the iPad when Sidecar ends?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Apple's Sidecar pages do not say. They describe how to move a window back to the Mac with Move Window Back to Mac, and that switching to another iPad app suspends the session until you switch back."}},
+      {"@type": "Question", "name": "How do I move a window back from the iPad?",
+       "acceptedAnswer": {"@type": "Answer", "text": "On the iPad, use Move Window Back to Mac from the full-screen button menu, as Apple describes. On the Mac you can drag a window across the edge, or choose Window → Move to in many apps."}},
+      {"@type": "Question", "name": "Does Many Displays work with Sidecar?",
+       "acceptedAnswer": {"@type": "Answer", "text": "It is not tested with Sidecar. It has no special handling for it, so I cannot promise how it behaves when a Sidecar session starts or ends."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>iPad as a second Mac display (Sidecar): keeping your windows when it disconnects</h1>
+      <p class="updated">30 November 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Sidecar turns an iPad into a second screen for your Mac, wired or wireless. It is handy in a café or on a trip, until the session ends because the iPad went to sleep, you switched to an iPad app or walked away, and the windows you had on it are somewhere else. This page covers what Apple says Sidecar needs, what Apple does and does not document about windows when it ends, how to bring them back, and what I have not tested.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#needs">What Sidecar needs</a></li>
+          <li><a href="#ends">When the session ends</a></li>
+          <li><a href="#fixes">Keeping and getting windows back</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="needs">What Sidecar needs</h2>
+      <p>Apple's page "Use an iPad as a second display for a Mac" lists the requirements:</p>
+      <ul>
+        <li><strong>Mac:</strong> macOS Catalina 10.15 or later, on a MacBook Air from 2018 or later, the iMac Retina 5K 27-inch from late 2015, or any other Mac from 2016 or later.</li>
+        <li><strong>iPad:</strong> iPadOS 13 or later, on any iPad Pro, iPad 6th generation or later, iPad mini 5th generation or later, or iPad Air 3rd generation or later.</li>
+        <li><strong>Account:</strong> both devices signed in with the same Apple Account, using two-factor authentication.</li>
+        <li><strong>Wireless:</strong> within 10 meters (30 feet), with Bluetooth, Wi-Fi and Handoff on. The iPad must not be sharing its cellular connection, and the Mac must not be sharing its internet connection.</li>
+        <li><strong>Wired:</strong> over USB the iPad must trust the Mac. Apple suggests USB anyway if you want the iPad to stay charged.</li>
+      </ul>
+      <p>To start it, Apple's Mac User Guide says to open System Settings → Displays, click the Add Display menu and choose the iPad, or use Screen Mirroring in Control Center. The "Use as" menu chooses whether the iPad mirrors or extends your desktop, and Arrange lets you drag it into position.</p>
+
+      <h2 id="ends">When the session ends</h2>
+      <p>Apple's pages describe three ways a session stops or pauses:</p>
+      <ul>
+        <li><strong>You disconnect.</strong> On the Mac, deselect the iPad under Screen Mirroring in Control Center. On the iPad, tap the Disconnect icon at the bottom of the sidebar.</li>
+        <li><strong>You switch to another iPad app.</strong> Apple says this suspends the Sidecar session until you switch back to the Sidecar app.</li>
+        <li><strong>The connection drops.</strong> Wireless Sidecar needs the devices within 10 meters with Bluetooth, Wi-Fi and Handoff on, so moving away or turning one of them off ends it.</li>
+      </ul>
+      <p>What Apple's Sidecar pages do not say is what happens to the windows that were on the iPad when the session ends, or whether they go back when you reconnect. I could not find it documented, and I have not tested it for this page. To macOS a Sidecar iPad is a display, and when other displays disappear, macOS moves their windows to a screen that is still there and does not move them back, as covered in <a href="fix-windows-moving-after-sleep.html">every fix for windows moving after sleep</a>. Expect something similar, but check on your own Mac.</p>
+
+      <h2 id="fixes">Keeping and getting windows back</h2>
+      <ul>
+        <li><strong>Move windows back before you end the session.</strong> Apple describes Move Window Back to Mac, in the full-screen button menu on the iPad. On the Mac, drag a window across the edge until the pointer appears on the other screen, or use Window → Move to in apps that have it.</li>
+        <li><strong>Use a cable for long sessions.</strong> A USB connection is not affected by distance or Wi-Fi, and keeps the iPad charged, so the session is less likely to end on its own.</li>
+        <li><strong>Stay in the Sidecar app.</strong> Switching to another iPad app suspends the session, according to Apple.</li>
+        <li><strong>Pin apps to the Mac's own screen.</strong> If an app keeps coming back on the iPad, see <a href="mac-apps-open-on-wrong-monitor.html">Mac apps open on the wrong monitor</a> for the Assign To setting.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Honestly, I do not know yet. Many Displays has no special handling for Sidecar and I have not tested it with an iPad. It keeps one layout per combination of displays and restores windows when displays reconnect and stay stable, so in principle a Sidecar session could be one of those combinations. I cannot promise it, so do not buy it for this.</p>
+      <p>Putback's site says the same about its own app: Sidecar screens have not been tested yet.</p>
+      <p>Where Many Displays is tested is with external monitors that disconnect on sleep, lock or a dock. If that is your main problem and Sidecar is occasional, the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What does Sidecar need?</summary>
+          <p>Apple lists macOS Catalina or later and iPadOS 13 or later on supported models, both devices signed in to the same Apple Account with two-factor authentication, and for wireless use Bluetooth, Wi-Fi and Handoff on with the devices within 10 meters (30 feet). A USB cable also works and keeps the iPad charged.</p>
+        </details>
+        <details>
+          <summary>What happens to windows on the iPad when Sidecar ends?</summary>
+          <p>Apple's Sidecar pages do not say. They describe how to move a window back to the Mac with Move Window Back to Mac, and that switching to another iPad app suspends the session until you switch back.</p>
+        </details>
+        <details>
+          <summary>How do I move a window back from the iPad?</summary>
+          <p>On the iPad, use Move Window Back to Mac from the full-screen button menu, as Apple describes. On the Mac you can drag a window across the edge, or choose Window → Move to in many apps.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays work with Sidecar?</summary>
+          <p>It is not tested with Sidecar. It has no special handling for it, so I cannot promise how it behaves when a Sidecar session starts or ends.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
