@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restore Mac windows after wake with a Hammerspoon script: how, and where it stops (2026)</title>
+  <meta name="description" content="Hammerspoon can save your window positions before the Mac sleeps and put them back after it wakes. The watchers it gives you, a short script to start from, and the limits its own documentation describes: other Spaces, timing and identical monitors.">
+  <link rel="canonical" href="https://manydisplays.com/hammerspoon-restore-windows-after-wake-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Restore Mac windows after wake with a Hammerspoon script">
+  <meta property="og:description" content="The watchers Hammerspoon gives you, a short script to start from, and where it stops.">
+  <meta property="og:url" content="https://manydisplays.com/hammerspoon-restore-windows-after-wake-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Can Hammerspoon restore my windows after the Mac wakes?",
+       "acceptedAnswer": {"@type": "Answer", "text": "It can, with a script. hs.caffeinate.watcher tells you when the screens lock, sleep, unlock or wake, hs.window gives each window's frame and screen, and hs.window:setFrame moves it back. You write and maintain the script yourself."}},
+      {"@type": "Question", "name": "When should the script save the layout?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Before the monitors disconnect, so on the screen lock or system sleep events, not on a timer and not after the wake. If you save after macOS has moved the windows, you save the mess."}},
+      {"@type": "Question", "name": "Does it work with windows on other desktops?",
+       "acceptedAnswer": {"@type": "Answer", "text": "Not with hs.window.allWindows. Its documentation says it only returns windows in the current Mission Control Space and points to hs.window.filter for other Spaces."}},
+      {"@type": "Question", "name": "What version of Hammerspoon is current?",
+       "acceptedAnswer": {"@type": "Answer", "text": "The latest release on Hammerspoon's GitHub is 1.1.1, from February 2026."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Restore Mac windows after wake with a Hammerspoon script</h1>
+      <p class="updated">1 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">If you are comfortable with a bit of code, Hammerspoon is the free way to put windows back after sleep. It is a macOS automation tool scripted in Lua, and in Hacker News threads about windows moving after sleep, people mention writing their own Hammerspoon scripts for it. This page shows the pieces Hammerspoon gives you, a short script to start from, and the limits that its own documentation describes. I make a paid app that does this job, so I also say where a script is enough and where it is not.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#pieces">The pieces you need</a></li>
+          <li><a href="#script">A script to start from</a></li>
+          <li><a href="#limits">Where it stops</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="pieces">The pieces you need</h2>
+      <p>From Hammerspoon's documentation (the latest release on its GitHub is 1.1.1, from February 2026):</p>
+      <ul>
+        <li><strong>hs.caffeinate.watcher</strong> watches "display and system sleep/wake/power events". Its events include <code>screensDidLock</code>, <code>screensDidSleep</code>, <code>systemWillSleep</code>, <code>screensDidUnlock</code>, <code>screensDidWake</code> and <code>systemDidWake</code>.</li>
+        <li><strong>hs.screen.watcher</strong> calls a function when the screen layout changes, for example when a monitor is attached or removed or a resolution changes.</li>
+        <li><strong>hs.window</strong> gives each window's <code>frame()</code>, <code>screen()</code> and <code>id()</code>, and <code>setFrame(rect)</code> sets a window's frame "in absolute coordinates".</li>
+        <li><strong>hs.screen</strong> lists screens with <code>allScreens()</code>, and <code>getUUID()</code> gives each one an identifier.</li>
+        <li><strong>hs.timer.doAfter</strong> runs a function after a delay, which you need because monitors come back a few seconds apart.</li>
+      </ul>
+      <p>Hammerspoon needs the Accessibility permission to move other apps' windows, like any window tool.</p>
+
+      <h2 id="script">A script to start from</h2>
+      <p>The one rule that matters: save before the monitors disconnect, and restore after they are back. Locking the screen and system sleep both happen before the monitors turn off, so save there. Restore a few seconds after the unlock or wake. This goes in <code>~/.hammerspoon/init.lua</code>:</p>
+<pre><code>local saved = {}
+
+local function save()
+  saved = {}
+  for _, win in ipairs(hs.window.allWindows()) do
+    local id, scr = win:id(), win:screen()
+    if id and scr then
+      saved[id] = { frame = win:frame(), screen = scr:getUUID() }
+    end
+  end
+end
+
+local function restore()
+  local present = {}
+  for _, scr in ipairs(hs.screen.allScreens()) do
+    present[scr:getUUID()] = true
+  end
+  for _, win in ipairs(hs.window.allWindows()) do
+    local s = saved[win:id()]
+    if s and present[s.screen] then
+      win:setFrame(s.frame)
+    end
+  end
+end
+
+local w = hs.caffeinate.watcher
+sleepWatcher = w.new(function(event)
+  if event == w.screensDidLock or event == w.systemWillSleep then
+    save()
+  elseif event == w.screensDidUnlock or event == w.systemDidWake then
+    hs.timer.doAfter(10, restore)
+  end
+end)
+sleepWatcher:start()</code></pre>
+      <p>Treat it as a sketch: I wrote it from Hammerspoon's documentation and have not run this exact script on every setup. The watcher is kept in a global variable so Lua does not clean it up. Ten seconds is a starting point, not a measured value: raise it if a monitor wakes late. Reload Hammerspoon's config after editing.</p>
+
+      <h2 id="limits">Where it stops</h2>
+      <ul>
+        <li><strong>Only the current Space.</strong> Hammerspoon's documentation says <code>hs.window.allWindows()</code> "can only return windows in the current Mission Control Space", and points to <code>hs.window.filter</code> for other Spaces. Windows on other desktops are not saved by this script.</li>
+        <li><strong>Absolute coordinates.</strong> <code>setFrame</code> uses absolute coordinates. If macOS swapped the arrangement of your monitors, the saved frames point at the wrong place. Fix the arrangement first, for example with displayplacer: see <a href="displayplacer-fix-swapped-monitors-mac.html">fix swapped monitors with displayplacer</a>.</li>
+        <li><strong>Identical monitors.</strong> The script matches screens by <code>getUUID()</code>. If macOS mixes up two identical monitors, the UUIDs can follow the wrong one. See <a href="identical-monitors-swap-after-sleep.html">two identical monitors swap places after sleep</a>.</li>
+        <li><strong>Displays that sleep without a lock.</strong> If the monitors turn off on their own timer while you are logged in and the screen is not locked, this script has saved nothing. Add your own save on another event if that is your case, and test it.</li>
+        <li><strong>Events that do not arrive.</strong> The hs.screen.watcher documentation warns that screen events during sleep may not be reported in some cases, for example with FileVault when the Mac resumes from hibernation.</li>
+        <li><strong>Saving at the wrong moment.</strong> If you add a timer that saves every minute, you will sooner or later save the pile macOS made. That trap is explained in <a href="window-restore-app-saves-the-mess.html">why some window restore apps save the mess</a>.</li>
+        <li><strong>Upkeep.</strong> It is your code. New windows, closed windows, apps that restart and get new window IDs, and different desks with different monitors are all yours to handle.</li>
+      </ul>
+      <p>More scripted options, including Keyboard Maestro, are in <a href="fix-windows-moving-after-sleep.html#scripts">every fix for windows moving after sleep</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays is the same idea, with the edge cases done. It saves as you work, within about 1.5 seconds of a window moving, and freezes saving the moment the Mac locks, sleeps, the displays sleep or a display reconfigures. It keeps one layout per combination of displays, puts back the arrangement, main display, resolution, rotation and HDR before the windows, and waits until the displays have been stable for a few seconds instead of a fixed delay. Windows on other desktops are remembered and restored without switching to them. After an app or the Mac restarts, it re-links windows by title.</p>
+      <p>Where a script may suit you better:</p>
+      <ul>
+        <li><strong>It is free and yours.</strong> If you already use Hammerspoon and have one desk with different monitors, the script above may be all you need.</li>
+        <li><strong>You want custom rules.</strong> A script can do anything you can code, such as a different layout per time of day. Many Displays has no named layouts or rules.</li>
+      </ul>
+      <p>And what neither can do: since macOS 14.5 no app or script can move another app's window to a different Space without disabling System Integrity Protection.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can Hammerspoon restore my windows after the Mac wakes?</summary>
+          <p>It can, with a script. hs.caffeinate.watcher tells you when the screens lock, sleep, unlock or wake, hs.window gives each window's frame and screen, and hs.window:setFrame moves it back. You write and maintain the script yourself.</p>
+        </details>
+        <details>
+          <summary>When should the script save the layout?</summary>
+          <p>Before the monitors disconnect, so on the screen lock or system sleep events, not on a timer and not after the wake. If you save after macOS has moved the windows, you save the mess.</p>
+        </details>
+        <details>
+          <summary>Does it work with windows on other desktops?</summary>
+          <p>Not with hs.window.allWindows. Its documentation says it only returns windows in the current Mission Control Space and points to hs.window.filter for other Spaces.</p>
+        </details>
+        <details>
+          <summary>What version of Hammerspoon is current?</summary>
+          <p>The latest release on Hammerspoon's GitHub is 1.1.1, from February 2026.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
