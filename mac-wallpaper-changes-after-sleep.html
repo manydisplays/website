@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac wallpaper changes or swaps monitors after sleep: what helps (2026)</title>
+  <meta name="description" content="After a wake the wallpapers have swapped monitors, or one is back to the default. What people report, the settings that change a wallpaper on purpose, a free command to set it per screen, and why Many Displays does not restore wallpapers.">
+  <link rel="canonical" href="https://manydisplays.com/mac-wallpaper-changes-after-sleep.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac wallpaper changes on one monitor after sleep">
+  <meta property="og:description" content="What people report, the settings that change it on purpose, and a free command to set it per screen.">
+  <meta property="og:url" content="https://manydisplays.com/mac-wallpaper-changes-after-sleep.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do my wallpapers swap monitors after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no Apple explanation I could find. BetterDisplay's developer wrote in 2022 that macOS manages wallpapers per display layout and sometimes forgets the proper layout when several displays are activated in different combinations. A user with two Dell displays reported wallpapers swapping randomly when the laptop woke."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a wallpaper setting be changing it on purpose?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Apple describes Shuffle Aerials as changing at an interval you set, and dynamic wallpapers as brightening and darkening with the time of day. Show on all Spaces uses the same wallpaper on every desktop space and display."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I set a wallpaper on one screen from Terminal?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With the free wallpaper command by Sindre Sorhus. Install it with brew install wallpaper, list the screens with wallpaper screens, then run wallpaper set with the image path and --screen followed by the screen's index."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays restore wallpapers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It restores windows and display settings such as arrangement, resolution and rotation. It does not read or set wallpapers."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac wallpaper changes on one monitor after sleep</h1>
+      <p class="updated">2 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You gave each monitor its own wallpaper. After a sleep they have traded places, one is back to the default, or one screen is black with the picture scaled wrong on the other. This page covers what people report, the settings that change a wallpaper on purpose, a free way to set it per screen again, and what my app does about it, which is nothing.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#what">What people report</a></li>
+          <li><a href="#settings">Rule out the settings first</a></li>
+          <li><a href="#fixes">Fixes without my app</a></li>
+          <li><a href="#limits">What those fixes do not cover</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What people report</h2>
+      <ul>
+        <li><strong>Wallpapers swap.</strong> In <a href="https://github.com/waydabber/BetterDisplay/issues/545">a BetterDisplay issue from May 2022</a>, a user with an M1 MacBook Pro and two Dell displays wrote that when the laptop wakes, "wallpapers would be swapped randomly", and all the open windows are grouped on the MacBook display.</li>
+        <li><strong>Back to the default.</strong> In the same issue, in January 2023, another user on macOS 13.1 described the wallpaper randomly resetting to the default one on different monitors.</li>
+        <li><strong>Scaled wrong or black.</strong> In <a href="https://forums.macrumors.com/threads/multi-monitor-wallpaper-resolution-changes-after-screensaver-or-sleep.2447541/">a MacRumors thread from January 2025</a>, a user on macOS 15.2 says that after sleep or the screen saver the resolution stays the same, but the right screen shows the wallpaper scaled to a random size and the left one is black. Nobody there found a cause.</li>
+      </ul>
+      <p>I found no explanation from Apple. The closest thing is a comment by BetterDisplay's developer in that issue: wallpaper and window locations are managed by macOS per display layout, and with several displays activated in different combinations it sometimes forgets the proper layout. That is one developer's reading, not a confirmed cause.</p>
+
+      <h2 id="settings">Rule out the settings first</h2>
+      <p>Some wallpapers are meant to change. Apple's pages <a href="https://support.apple.com/guide/mac-help/wallpaper-settings-mchlp1103/mac">Wallpaper settings on Mac</a> and <a href="https://support.apple.com/guide/mac-help/customize-the-wallpaper-mchlp3013/mac">Customize the wallpaper on your Mac</a> describe these:</p>
+      <ul>
+        <li><strong>Show on all Spaces.</strong> Uses the same wallpaper on every desktop space and display. If you want a different picture per monitor, it has to be off.</li>
+        <li><strong>Shuffle Aerials.</strong> Still images that change at an interval you set.</li>
+        <li><strong>Dynamic wallpapers.</strong> They brighten and darken with the time of day at your location.</li>
+      </ul>
+      <p>If your wallpaper is a plain still image and it still changes after a wake, it is the problem above.</p>
+
+      <h2 id="fixes">Fixes without my app</h2>
+      <ul>
+        <li><strong>Set it again from Terminal.</strong> The free <a href="https://github.com/sindresorhus/macos-wallpaper">wallpaper command</a> by Sindre Sorhus sets an image on one screen. Install it, list your screens, then set each one:
+<pre><code>brew install wallpaper
+wallpaper screens
+wallpaper set ~/Pictures/left.jpg --screen 0
+wallpaper set ~/Pictures/right.jpg --screen 1</code></pre>
+          The image paths are examples and the numbers are screen indexes, so check which is which before you save the commands.</li>
+        <li><strong>Use the same image everywhere.</strong> Dull, but a swap you cannot see is not a problem.</li>
+        <li><strong>Keep the monitors connected while you are away.</strong> In System Settings → Lock Screen, set "Turn display off when inactive" to Never and use a password-protected screen saver. It avoids the reconnection when you lock, not a real sleep or an unplugged dock. One of the reports above also mentions the screen saver, so test it.</li>
+        <li><strong>A small app made for this.</strong> <a href="https://github.com/raphaelstuart/wallpaper-tweak">Wallpaper Tweak</a> is open source and says it saves an image per display and restores it after display changes, wake and Space changes. I have not tested it. It is very new, from September 2026, and its README says the prebuilt release is not notarized and has you remove the quarantine flag. I would build it from source or skip it.</li>
+      </ul>
+      <p>You will also find old advice to delete a file called desktoppicture.db. The wallpaper command's README says the old desktoppicture.db method no longer works on macOS 26 and later.</p>
+
+      <h2 id="limits">What those fixes do not cover</h2>
+      <ul>
+        <li>The Terminal commands fix the picture once. You have to run them again after the next swap.</li>
+        <li>Screen indexes may not stay with the same monitor, especially with two identical ones. If your monitors themselves trade places, fix that first: see <a href="identical-monitors-swap-after-sleep.html">two identical monitors swap places after sleep</a>.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not restore wallpapers. Many Displays does not read or set them at all, so do not buy it for this.</p>
+      <p>What it does fix is the other half of that first report: the windows grouped on one display. It saves where each window is as you work, stops saving when the Mac locks, sleeps or a display changes, and puts the arrangement, resolution, rotation and windows back once the displays have been stable for a few seconds. If the wallpapers look swapped because macOS swapped the two monitors, it puts the arrangement back. I have not tested what macOS does with the wallpapers after that.</p>
+      <p>For the windows, start with <a href="fix-windows-moving-after-sleep.html">every fix for windows moving after sleep</a>. The free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why do my wallpapers swap monitors after sleep?</summary>
+          <p>There is no Apple explanation I could find. BetterDisplay's developer wrote in 2022 that macOS manages wallpapers per display layout and sometimes forgets the proper layout when several displays are activated in different combinations. A user with two Dell displays reported wallpapers swapping randomly when the laptop woke.</p>
+        </details>
+        <details>
+          <summary>Can a wallpaper setting be changing it on purpose?</summary>
+          <p>Yes. Apple describes Shuffle Aerials as changing at an interval you set, and dynamic wallpapers as brightening and darkening with the time of day. Show on all Spaces uses the same wallpaper on every desktop space and display.</p>
+        </details>
+        <details>
+          <summary>How do I set a wallpaper on one screen from Terminal?</summary>
+          <p>With the free wallpaper command by Sindre Sorhus. Install it with brew install wallpaper, list the screens with wallpaper screens, then run wallpaper set with the image path and --screen followed by the screen's index.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays restore wallpapers?</summary>
+          <p>No. It restores windows and display settings such as arrangement, resolution and rotation. It does not read or set wallpapers.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
