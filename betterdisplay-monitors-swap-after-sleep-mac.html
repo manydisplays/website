@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BetterDisplay for monitors that swap after sleep: what it fixes and what it does not (2026)</title>
+  <meta name="description" content="BetterDisplay can keep your monitor arrangement, main display and resolution after sleep. What its protection features do according to its own docs and issues, why it does not move windows, and where Many Displays differs.">
+  <link rel="canonical" href="https://manydisplays.com/betterdisplay-monitors-swap-after-sleep-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BetterDisplay for monitors that swap after sleep: what it fixes and what it does not">
+  <meta property="og:description" content="What BetterDisplay's protection features do, why it does not move windows, and where Many Displays differs.">
+  <meta property="og:url" content="https://manydisplays.com/betterdisplay-monitors-swap-after-sleep-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does BetterDisplay fix monitors that swap after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can put the arrangement back. Its README lists layout and configuration protection, which preserves display arrangements, resolution, refresh rate, rotation and colour profiles, and it needs a Pro licence. With identical monitors it first has to tell them apart, which it can do with extra identifiers, including the port on Apple silicon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does BetterDisplay move my windows back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. In October 2026 its developer wrote that general application and window management will stay outside BetterDisplay's scope. Window positions after a wake are still up to macOS, or to another app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My monitors stay in place but the main display still swaps. What now?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In one BetterDisplay issue from March 2025 that is exactly what happened, and the developer pointed to the main display protection under Configuration Protection. I have not tested it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use BetterDisplay and Many Displays together?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, but keep one of them in charge of the arrangement. Either leave BetterDisplay's layout protection off, or turn off Restore Display Setup After Wake in Many Displays and let it handle only the windows. I have not tested every BetterDisplay setting with my app."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>BetterDisplay for monitors that swap after sleep: what it fixes and what it does not</h1>
+      <p class="updated">4 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">If two monitors trade places every time your Mac wakes, BetterDisplay is one of the apps people recommend most, in forum threads and even in a dock maker's support article. It is a display app, and a good one: it can put the arrangement, the main display and the resolution back. It does not move windows, and its developer has said it will not. This page covers what it does according to its own docs and issue tracker, where it stops, and how my app differs. I have not tested BetterDisplay myself for this page.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#first">Before you install anything</a></li>
+          <li><a href="#protects">What BetterDisplay protects</a></li>
+          <li><a href="#identical">Identical monitors</a></li>
+          <li><a href="#windows">What it does not do: windows</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="first">Before you install anything</h2>
+      <ul>
+        <li><strong>Check what actually swaps.</strong> Open System Settings → Displays → Arrange after a wake. If the monitors are in the wrong order there, the arrangement swapped. If the order is right but the menu bar moved, only the main display changed, which is covered in <a href="mac-main-display-switches-after-sleep.html">the main display switches after sleep</a>.</li>
+        <li><strong>Try the free command line tool first.</strong> displayplacer saves the arrangement, main display, resolution and rotation in one command you can run after a wake. How to get your command and its limits with identical monitors are in <a href="displayplacer-fix-swapped-monitors-mac.html">fix swapped monitors with displayplacer</a>.</li>
+        <li><strong>Know why it happens.</strong> Many monitors report the same serial number, and DisplayPort monitors disconnect when the Mac sleeps, so macOS has to guess which is which when they come back. The details and a Terminal command to check yours are in <a href="identical-monitors-swap-after-sleep.html">why two identical monitors swap places</a>.</li>
+      </ul>
+
+      <h2 id="protects">What BetterDisplay protects</h2>
+      <p>BetterDisplay's README lists "Layout and configuration protection", which it describes as a way to "preserve display arrangements, resolution, refresh rate or VRR settings, rotation, and color profiles." It comes in two parts in its guide:</p>
+      <ul>
+        <li><strong>Configuration Protection</strong>, per display, with switches for resolution, refresh rate, colour mode, rotation, colour profile, HDR status, mirroring and main status. Main status "keeps the current main display designated main."</li>
+        <li><strong>Layout protection</strong> for a group of displays, which "helps your displays return to a familiar arrangement after their modes or connections change." It saves where each display sits relative to the others, and can also protect which one is main.</li>
+      </ul>
+      <p>Both need a Pro licence, which the README prices at $21.99 or €19.99 as a one-time purchase, with a 14-day trial. The current BetterDisplay 5 needs macOS 26.3 or later. BetterDisplay 4 runs on macOS Ventura 13.2 or later.</p>
+
+      <h2 id="identical">Identical monitors</h2>
+      <p>Protection only helps if the app knows which monitor is which. With two monitors that report the same serial, that is the hard part. BetterDisplay has a "Display identification method" setting that can use more than the basic identifiers, and since January 2025 one option adds the hardware port on Apple silicon. Its developer was clear about what that does in <a href="https://github.com/waydabber/BetterDisplay/issues/3938">the issue that added it</a>:</p>
+      <ul>
+        <li>"This will not solve the macOS mixing the displays up but at least the app should not mix them up."</li>
+        <li>It "might not work well with docks and will not work with non-natively connected displays."</li>
+        <li>Identifying the displays "will not fix any arrangement problems", but once they are identified you can configure layout protection.</li>
+      </ul>
+      <p>In the same issue, a user with three identical Samsung monitors, one of them behind a Thunderbolt dock, reported that after some wakes BetterDisplay still saw one of them as a new display. Plugable, a dock maker, recommends the same identification setting in <a href="https://kb.plugable.com/en_US/my-monitors-occasionally-swap-positions-on-macos-how-do-i-fix-this-betterdisplay">a support article updated in October 2026</a>, and says it is meant mainly for monitors on the Mac's own ports and may not resolve every setup.</p>
+      <p>One more case from <a href="https://github.com/waydabber/BetterDisplay/issues/4168">a BetterDisplay issue from March 2025</a>: with extended identification and layout protection on, two identical monitors stayed on the right sides, but the main display kept swapping between them. The developer pointed to the main display protection under Configuration Protection.</p>
+
+      <h2 id="windows">What it does not do: windows</h2>
+      <p>Getting the monitors back in order does not bring the windows back. When the monitors disconnect during sleep, macOS moves their windows to a screen that is still there, and fixing the arrangement afterwards does not move them back.</p>
+      <p>BetterDisplay's docs do not describe any window feature, and its developer has ruled it out. In <a href="https://github.com/waydabber/BetterDisplay/issues/4254">a request to save window layouts per display setup</a>, the developer wrote in October 2026: "I've decided to keep general application/window management outside BetterDisplay's scope." The reason given is that making it reliable across apps and Spaces would need a separate set of features to maintain. Back in 2022 the developer also noted that window locations are managed by macOS per display layout, not by BetterDisplay.</p>
+      <p>If windows started moving only after you installed it, the developer's reply in <a href="https://github.com/waydabber/BetterDisplay/issues/5543">a June 2026 issue</a> is worth reading: run inertly, the app should not affect sleep and wake, so check features like virtual screens and mirroring first.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays starts from the windows. It remembers each window's display, position and size, freezes saving on lock, sleep and display changes so it never saves the mess, and once the displays have been stable for a few seconds it puts every window back on its physical display. Before the windows, it also puts back the arrangement, main display, resolution, refresh rate, rotation and HDR if macOS changed them, and turns mirroring off if macOS turned it on. It keeps one layout per combination of displays, and tells identical monitors apart by system UUID, then by the port on Apple silicon, then by manufacture date, and only then by position.</p>
+      <p>Where it does not help, and BetterDisplay does: custom and HiDPI resolutions, brightness, virtual screens, and colour profiles. My app does not touch colour profiles. It also cannot move windows between Spaces since macOS 14.5, and it skips full-screen windows.</p>
+      <p>The two can run together, but keep one in charge of the arrangement: leave BetterDisplay's layout protection off, or turn off "Restore Display Setup After Wake" in Many Displays and let it handle only the windows. I have not tested every BetterDisplay setting alongside my app. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does BetterDisplay fix monitors that swap after sleep?</summary>
+          <p>It can put the arrangement back. Its README lists layout and configuration protection, which preserves display arrangements, resolution, refresh rate, rotation and colour profiles, and it needs a Pro licence. With identical monitors it first has to tell them apart, which it can do with extra identifiers, including the port on Apple silicon.</p>
+        </details>
+        <details>
+          <summary>Does BetterDisplay move my windows back?</summary>
+          <p>No. In October 2026 its developer wrote that general application and window management will stay outside BetterDisplay's scope. Window positions after a wake are still up to macOS, or to another app.</p>
+        </details>
+        <details>
+          <summary>My monitors stay in place but the main display still swaps. What now?</summary>
+          <p>In one BetterDisplay issue from March 2025 that is exactly what happened, and the developer pointed to the main display protection under Configuration Protection. I have not tested it.</p>
+        </details>
+        <details>
+          <summary>Can I use BetterDisplay and Many Displays together?</summary>
+          <p>Yes, but keep one of them in charge of the arrangement. Either leave BetterDisplay's layout protection off, or turn off Restore Display Setup After Wake in Many Displays and let it handle only the windows. I have not tested every BetterDisplay setting with my app.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
