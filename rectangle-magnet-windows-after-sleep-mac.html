@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Rectangle or Magnet do not put windows back after sleep (2026)</title>
+  <meta name="description" content="Rectangle and Magnet snap windows when you ask, but they do not remember where windows were. What their own docs and issues say about sleep, what Rectangle Pro layouts can do on wake, the fixes without an app, and where Many Displays differs.">
+  <link rel="canonical" href="https://manydisplays.com/rectangle-magnet-windows-after-sleep-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why Rectangle or Magnet do not put windows back after sleep">
+  <meta property="og:description" content="What BetterDisplay's protection features do, why it does not move windows, and where Many Displays differs.">
+  <meta property="og:url" content="https://manydisplays.com/rectangle-magnet-windows-after-sleep-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Rectangle remember window positions after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Rectangle moves and resizes windows when you use a shortcut or a snap area. Its README and site do not describe saving or restoring positions, and in two issues about windows moving after wake its developer said the cause is on the macOS side."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Magnet restore windows after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Magnet's site describes snapping windows into tiles by dragging, shortcuts or the menu bar. It does not mention saving layouts, sleep or wake."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Rectangle Pro put windows back on wake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Its layouts can be applied when a display connects or disconnects, when waking from sleep, or with a shortcut, according to its docs. A layout holds the preset or position you saved for each app, so it puts back the layout you built, not whatever you had before the Mac slept. I have not tested it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I keep Rectangle or Magnet and use Many Displays?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Many Displays only moves windows in the seconds after your displays come back. The rest of the time it just watches and saves where windows are, including where a tiling tool put them."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Why Rectangle or Magnet do not put windows back after sleep</h1>
+      <p class="updated">5 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Rectangle and Magnet are two of the most popular window apps on the Mac, and people often expect them to fix windows that pile up on one screen after sleep. They do not, and that is not a bug: they snap a window when you ask, and they do not keep a record of where windows were. This page covers what their own docs and issue trackers say, what Rectangle Pro adds, the fixes without another app, and where my app differs. I have not tested Rectangle Pro or Magnet for this page.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#snap">Snapping is not remembering</a></li>
+          <li><a href="#issues">What Rectangle's issues show</a></li>
+          <li><a href="#pro">Rectangle Pro layouts</a></li>
+          <li><a href="#fixes">Fixes without another app</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="snap">Snapping is not remembering</h2>
+      <ul>
+        <li><strong>Rectangle</strong> describes itself as a way to "move and resize windows in macOS using keyboard shortcuts or snap areas". It is free and open source and needs macOS 14 or later. Its README does not mention sleep or wake, and it does not describe saving window positions.</li>
+        <li><strong>Magnet</strong> "declutters your screen by snapping windows into organized tiles", by dragging, shortcuts or the menu bar, and supports up to six external displays. Its site and FAQ do not mention saving layouts, sleep or wake.</li>
+      </ul>
+      <p>Both act on one window at the moment you press a shortcut or drop a window on an edge. After that, the window is just a window to macOS. When the monitors disconnect during sleep, macOS moves their windows to a screen that is still there, and neither app has a saved position to send them back to.</p>
+
+      <h2 id="issues">What Rectangle's issues show</h2>
+      <p>Two Rectangle issues describe windows moving after a wake, and in both its developer pointed at macOS:</p>
+      <ul>
+        <li><strong>Half-screen windows pushed to the centre.</strong> In <a href="https://github.com/rxhanson/Rectangle/issues/1234">issue 1234</a> (2023, macOS Sonoma), one user found that windows snapped to the left or right half were centred after unlocking, and it still happened with Rectangle not running. The developer replied that "the issue is on the macOS side" and that it is an edge case that is hard to handle in a robust way. That user then found that moving the window a little away from the screen edge stopped it.</li>
+        <li><strong>A window in the last third shifts right.</strong> In <a href="https://github.com/rxhanson/Rectangle/issues/1398">issue 1398</a> (2024, macOS 14.5, two 4K monitors), a window in the right third moved 164 points to the right after every wake. The developer said the issue is on the macOS side, and that a workaround in Rectangle "would involve polling and delays".</li>
+      </ul>
+      <p>That second reply is the core of it. Putting windows back after sleep means watching for the wake, waiting until the monitors are really back, and moving windows to a saved position. That is a different job from snapping.</p>
+
+      <h2 id="pro">Rectangle Pro layouts</h2>
+      <p>Rectangle Pro, the paid version with a 10-day trial, has layouts. According to <a href="https://rectangleapp.com/pro/docs/layouts/">its layouts documentation</a>, a layout lists apps with a preset or an exact size and position, and a destination display. It can be applied with a shortcut or "Apply when" a display is connected or disconnected, when waking from sleep, or when a window opens.</p>
+      <p>So Rectangle Pro can act on wake. The difference is what it puts back: the layout you built and saved, not the positions you had a minute before the Mac slept. If you keep the same apps in the same places every day, that may be all you need. If your windows change during the day, the layout will not follow them unless you update it.</p>
+
+      <h2 id="fixes">Fixes without another app</h2>
+      <ul>
+        <li><strong>Re-snap with shortcuts.</strong> If you already use Rectangle or Magnet, sending each window back to its half or third takes a few key presses. It is manual, but it is free and it works the same every time.</li>
+        <li><strong>Keep windows a little off the edge.</strong> In Rectangle issue 1234, one user stopped half-screen windows from being centred after unlock by moving them slightly away from the edge. That is one person's report, not a documented fix.</li>
+        <li><strong>Stop the monitors from disconnecting.</strong> Most of the pile-up starts when monitors sleep and drop their link. The settings that reduce it are in <a href="fix-windows-moving-after-sleep.html">every fix for windows moving after sleep</a>.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays does the remembering part and no snapping. It saves each window's display, position and size about 1.5 seconds after it moves, freezes saving on lock, sleep and display changes so it never saves the mess, and puts every window back on its physical display once the displays have been stable for a few seconds. There is no layout to build: it puts back what you had, including windows a tiling tool placed. For three minutes after a restore it also undoes moves nobody asked for, which covers windows that macOS nudges again shortly after a wake.</p>
+      <p>Where it does not help: it has no shortcuts or snap areas, so it does not replace Rectangle or Magnet, and it has nothing like named layouts. It skips full-screen, minimised and hidden windows, and it cannot move windows between Spaces since macOS 14.5. On the MacBook alone, with no external displays, it stays idle.</p>
+      <p>The two kinds of app run side by side. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does Rectangle remember window positions after sleep?</summary>
+          <p>No. Rectangle moves and resizes windows when you use a shortcut or a snap area. Its README and site do not describe saving or restoring positions, and in two issues about windows moving after wake its developer said the cause is on the macOS side.</p>
+        </details>
+        <details>
+          <summary>Does Magnet restore windows after sleep?</summary>
+          <p>Magnet's site describes snapping windows into tiles by dragging, shortcuts or the menu bar. It does not mention saving layouts, sleep or wake.</p>
+        </details>
+        <details>
+          <summary>Can Rectangle Pro put windows back on wake?</summary>
+          <p>Its layouts can be applied when a display connects or disconnects, when waking from sleep, or with a shortcut, according to its docs. A layout holds the preset or position you saved for each app, so it puts back the layout you built, not whatever you had before the Mac slept. I have not tested it.</p>
+        </details>
+        <details>
+          <summary>Can I keep Rectangle or Magnet and use Many Displays?</summary>
+          <p>Yes. Many Displays only moves windows in the seconds after your displays come back. The rest of the time it just watches and saves where windows are, including where a tiling tool put them.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
