@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunar's Swap Monitors shortcut and the monitor bugs behind it (2026)</title>
+  <meta name="description" content="Lunar's developer wrote up why identical monitors swap after standby and added Swap Monitors and Fix Monitor Arrangement shortcuts. What they do according to Lunar's own pages, what they do not, and where Many Displays differs.">
+  <link rel="canonical" href="https://manydisplays.com/lunar-swap-monitors-shortcut-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lunar&#x27;s Swap Monitors shortcut and the monitor bugs behind it">
+  <meta property="og:description" content="What Lunar's Swap Monitors and Fix Monitor Arrangement shortcuts do, what they leave to you, and where Many Displays differs.">
+  <meta property="og:url" content="https://manydisplays.com/lunar-swap-monitors-shortcut-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does Lunar's Swap Monitors shortcut do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "According to Lunar's shortcuts page, it swaps the positions and orientations of two screens you choose. Fix Monitor Arrangement puts three or more monitors back in a horizontal order you type in. Both are run by hand, from macOS Shortcuts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Lunar's developer wrote in 2022 that both shortcuts were available without a Pro licence. Lunar's site today lists Shortcuts as a Pro feature, with 100 action calls per day in the free version. Lunar Pro is a $23 lifetime licence."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Lunar move windows back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Its pages describe moving screens, not windows. Swapping the monitors back fixes the arrangement, but windows macOS already moved to another screen stay where they are."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I keep Lunar and use Many Displays?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Lunar is mostly a brightness and monitor control app, and Many Displays does not touch brightness. If Many Displays puts the arrangement back on its own, you would not need the swap shortcut, and running both on the arrangement at once is not something I have tested."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Lunar's Swap Monitors shortcut and the monitor bugs behind it</h1>
+      <p class="updated">7 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Lunar is best known for controlling the brightness of external monitors, but its developer also ran into the problem of identical monitors swapping places, wrote it up in a post that got 524 points on <a href="https://news.ycombinator.com/item?id=32629669">Hacker News</a>, and added shortcuts to put the screens back. This page covers what that post explains, what the Swap Monitors and Fix Monitor Arrangement shortcuts do according to Lunar's own pages, what they leave to you, and how my app differs. I have not tested Lunar for this page.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#bugs">The bugs Lunar's developer found</a></li>
+          <li><a href="#shortcuts">What the shortcuts do</a></li>
+          <li><a href="#limits">What they leave to you</a></li>
+          <li><a href="#fixes">Fixes without an app</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="bugs">The bugs Lunar's developer found</h2>
+      <p>In <a href="https://notes.alinpanaitiu.com/Weird%20monitor%20bugs">"Weird monitor bugs"</a>, published on 28 August 2022, Lunar's developer, Alin Panaitiu, describes what users kept reporting. The one that matters here: "After standby or restart, the monitors get swapped by the OS." Resolution and colour profile settings can swap with them.</p>
+      <p>The explanation is the same one I found building my app. Monitors of the same model from the same batch can carry the same EDID, the block of data a monitor sends to identify itself, including a serial number that the post says "should be a unique number that increments with each monitor. Well it doesn't." With identical EDIDs, macOS works out the same identity for both screens. In standby the monitor disconnects, and on wake macOS has to rearrange the screens from its stored settings without knowing which is which. The post's verdict on fixing it at the root: "there's nothing you can do to fix it."</p>
+      <p>The rest of the post is about other monitor quirks Lunar runs into, like monitors that go black and stop responding until you unplug their power, or input switching that only makes the screen blink. It says nothing about windows.</p>
+
+      <h2 id="shortcuts">What the shortcuts do</h2>
+      <p>Lunar adds actions to Apple's Shortcuts app. Its <a href="https://lunar.fyi/shortcuts">shortcuts page</a> describes the two that deal with swapped screens:</p>
+      <ul>
+        <li><strong>Swap Monitors</strong> "will swap the positions and orientations of two screens of your choosing."</li>
+        <li><strong>Fix Monitor Arrangement</strong> "will arrange the monitors horizontally in a specific order", which you type in from left to right. It is meant for three or more monitors, and the page points to Swap Monitors for two.</li>
+      </ul>
+      <p>The changelog lists "Swap monitors" in version 5.9.0, from December 2022, and Fix Monitor Arrangement in version 6.0.2, from March 2023, "to aid in repairing horizontal arrangements that get swapped around by the system."</p>
+      <p>On price, the sources disagree with time. The 2022 post says both shortcuts were "available without a Pro license". Lunar's site today labels Shortcuts a Pro feature and lists 100 action calls per day in the free version. Lunar Pro is a $23 lifetime licence with a 14-day trial, and the current version 6 needs macOS 12 or later.</p>
+
+      <h2 id="limits">What they leave to you</h2>
+      <ul>
+        <li><strong>You run them.</strong> They are shortcuts. You notice the swap, then run the shortcut, or assign it a key. Lunar's pages do not describe running them on wake by themselves.</li>
+        <li><strong>Only the screens move.</strong> Lunar's pages describe moving screens, not windows. By the time you swap the monitors back, macOS has already moved their windows to whichever screen was there, and swapping does not bring them back.</li>
+        <li><strong>Main display and resolution.</strong> The shortcuts page talks about positions and orientation. It does not say they restore the main display or a resolution that swapped along with the screens.</li>
+      </ul>
+
+      <h2 id="fixes">Fixes without an app</h2>
+      <ul>
+        <li><strong>Drag them back.</strong> System Settings → Displays → Arrange. Free, and it takes a few seconds, every time.</li>
+        <li><strong>displayplacer.</strong> A free command line tool that saves the whole arrangement, main display, resolution and rotation in one command you can run after a wake. See <a href="displayplacer-fix-swapped-monitors-mac.html">fix swapped monitors with displayplacer</a>, including its limits with identical monitors.</li>
+        <li><strong>Stop the monitors from disconnecting.</strong> If they never drop their link, macOS never has to guess. The settings for that are in <a href="mac-loses-window-positions-when-locked.html">why your Mac loses window positions when you lock it</a>.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays does the same repair without a shortcut, and then does the windows. Once the displays have been stable for a few seconds after a wake, unlock or reconnect, it puts back the arrangement, the main display, resolution, refresh rate, rotation and HDR if macOS changed them, and then returns every window to its physical display, position and size. To tell identical monitors apart it uses the system UUID, then the port they are plugged into on Apple silicon, then the manufacture date, and only then their position. It keeps one layout per combination of displays.</p>
+      <p>Where it does not help: it does not control brightness, contrast, volume or inputs, and it cannot fix a monitor that goes black or does not wake. That is Lunar's territory. It also cannot move windows between Spaces since macOS 14.5, and it does not touch colour profiles.</p>
+      <p>Lunar can stay installed for brightness. If Many Displays is putting the arrangement back, you should not need the swap shortcut, and I have not tested running both on the arrangement at the same time. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What does Lunar's Swap Monitors shortcut do?</summary>
+          <p>According to Lunar's shortcuts page, it swaps the positions and orientations of two screens you choose. Fix Monitor Arrangement puts three or more monitors back in a horizontal order you type in. Both are run by hand, from macOS Shortcuts.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Lunar's developer wrote in 2022 that both shortcuts were available without a Pro licence. Lunar's site today lists Shortcuts as a Pro feature, with 100 action calls per day in the free version. Lunar Pro is a $23 lifetime licence.</p>
+        </details>
+        <details>
+          <summary>Does Lunar move windows back?</summary>
+          <p>Its pages describe moving screens, not windows. Swapping the monitors back fixes the arrangement, but windows macOS already moved to another screen stay where they are.</p>
+        </details>
+        <details>
+          <summary>Can I keep Lunar and use Many Displays?</summary>
+          <p>Yes. Lunar is mostly a brightness and monitor control app, and Many Displays does not touch brightness. If Many Displays puts the arrangement back on its own, you would not need the swap shortcut, and running both on the arrangement at once is not something I have tested.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
