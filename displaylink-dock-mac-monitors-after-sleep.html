@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DisplayLink docks on a Mac: monitors and windows after sleep (2026)</title>
+  <meta name="description" content="DisplayLink lets a Mac drive more monitors through a dock, in software. What DisplayLink and Synaptics say it needs, what changes after sleep and at login, what dock makers say about swapped arrangements, and what is untested with Many Displays.">
+  <link rel="canonical" href="https://manydisplays.com/displaylink-dock-mac-monitors-after-sleep.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DisplayLink docks on a Mac: monitors and windows after sleep">
+  <meta property="og:description" content="What DisplayLink needs on a Mac, what changes at login and after sleep, and what is untested with Many Displays.">
+  <meta property="og:url" content="https://manydisplays.com/displaylink-dock-mac-monitors-after-sleep.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do DisplayLink monitors behave differently on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They are driven in software by the DisplayLink Manager app, not by the Mac's own graphics outputs. DisplayLink says macOS requires the Screen Recording permission for its driver to work, and Plugable says the app must be running for DisplayLink monitors to work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do DisplayLink monitors work at the login screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DisplayLink says that with FileVault on, DisplayLink displays are not available at the FileVault login screen before sign-in. Its answer to whether you can use them before sign-in is: only if FileVault is disabled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My DisplayLink monitor stays black after sleep. What can I do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Update DisplayLink Manager first: release 18, from 4 December 2026, lists fixes for monitors that stayed blank after waking in clamshell mode and for HDMI monitors with no picture after wake. If it still happens, the steps in the page on monitors that do not wake behind a dock apply too."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays work with DisplayLink?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I have not tested it with DisplayLink, and it has no special handling for it. Its port check reads the Mac's own display outputs, so it cannot use the port to tell identical DisplayLink monitors apart. I cannot promise how it behaves, so try it with the free trial before buying."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>DisplayLink docks on a Mac: monitors and windows after sleep</h1>
+      <p class="updated">8 December 2026 · Martín Acuña Lledó · Applies to macOS 15 Sequoia through macOS 27</p>
+
+      <p class="lead">A DisplayLink dock is how many people get a third monitor on a MacBook Air, or more screens than their Mac supports on its own. It works differently from a normal dock: the monitors are driven in software by an app, not by the Mac's graphics. That changes what happens at login, after sleep and when the arrangement swaps. This page covers what DisplayLink and dock makers say, the fixes, and plainly that I have not tested my app with DisplayLink.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#how">How DisplayLink works on a Mac</a></li>
+          <li><a href="#login">Login and FileVault</a></li>
+          <li><a href="#sleep">After sleep</a></li>
+          <li><a href="#swap">Swapped arrangements</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="how">How DisplayLink works on a Mac</h2>
+      <ul>
+        <li><strong>It is software.</strong> Synaptics describes DisplayLink Manager as the way "to enable your DisplayLink dock, adapter or monitor on macOS". Plugable's install guide is direct: "The DisplayLink Manager Application must be running in order for any monitors powered by DisplayLink technology to function."</li>
+        <li><strong>It needs Screen Recording.</strong> DisplayLink's support page says "macOS requires the user to permit "Screen Recording" for DisplayLink driver to work properly", because that is how it gets the pixels to draw on the extra screens. It also says DisplayLink Manager does not send any data or pixels back to DisplayLink or Synaptics. You turn it on in System Settings → Privacy &amp; Security → Screen Recording.</li>
+        <li><strong>It adds screens, it does not raise the Mac's limit.</strong> Why a normal Thunderbolt dock cannot give you more monitors than your Mac supports, and what DisplayLink costs instead, is in <a href="how-many-external-monitors-mac-supports.html">how many external monitors your Mac supports</a>.</li>
+        <li><strong>Versions.</strong> DisplayLink Manager 18, released on 4 December 2026, supports macOS 15 Sequoia, macOS 26 Tahoe and macOS 27. Version 17.1 still lists macOS 14 Sonoma.</li>
+      </ul>
+
+      <h2 id="login">Login and FileVault</h2>
+      <p>Because the screens depend on an app, they are not there before the app runs. DisplayLink's support article says: "When FileVault is enabled on a Mac, DisplayLink-connected displays are not available at the FileVault login screen before sign-in." Asked whether you can use them before sign-in, its answer is "Only if FileVault is disabled." If you type your password on the laptop screen every morning, this is why. I would not turn off FileVault for it.</p>
+
+      <h2 id="sleep">After sleep</h2>
+      <p>Wake problems with DisplayLink are real and recent. In a DisplayLink forum thread from September 2025, several people on macOS Tahoe reported monitors behind DisplayLink docks staying off after sleep until they power-cycled the dock or opened the lid. DisplayLink's support asked for debug data and said a quick test on a similar setup did not confirm a clear regression. No fix appears in that thread.</p>
+      <p>The release notes for DisplayLink Manager 18 list fixes that match those reports:</p>
+      <ul>
+        <li>"Enhanced sleep-resume handling to ensure consistent recovery of all connected displays."</li>
+        <li>"Fixed an issue where some external monitors remained blank after the Mac woke from sleep with the lid closed (clamshell mode)."</li>
+        <li>"Fixed an intermittent issue where HDMI-connected monitors showed no picture after the Mac woke from sleep."</li>
+        <li>A fix for monitors that showed no picture or were not recognised after the Mac was powered on or restarted.</li>
+      </ul>
+      <p>So the first fix is to update DisplayLink Manager. If a monitor still stays black, the checklist in <a href="monitors-not-waking-behind-dock-mac.html">monitors do not wake behind a dock</a> applies, from the cable to the dock's power. I have not tested version 18.</p>
+
+      <h2 id="swap">Swapped arrangements</h2>
+      <p>With two identical monitors, macOS can mix them up after sleep, as explained in <a href="identical-monitors-swap-after-sleep.html">why two identical monitors swap places</a>. The usual workaround, telling them apart by the port they are plugged into, is about the Mac's own outputs. Plugable's article on that workaround says it is "primarily intended for displays connected through the Mac's native display connections", that "DisplayLink-connected displays are presented differently to macOS", and that it may not resolve position swapping in a DisplayLink setup.</p>
+      <p>What still works: dragging the screens back in System Settings → Displays → Arrange, and <a href="displayplacer-fix-swapped-monitors-mac.html">displayplacer</a>, which saves the arrangement in one command. I have not tested displayplacer with DisplayLink screens.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Honestly, I do not know yet. Many Displays has no special handling for DisplayLink, and I have not tested it with a DisplayLink dock. What I can say from its code:</p>
+      <ul>
+        <li><strong>The port check does not apply.</strong> To tell identical monitors apart it uses the system UUID, then the port on Apple silicon, then the manufacture date, then position. The port comes from the Mac's own display outputs, so DisplayLink screens get no port, and two identical DisplayLink monitors fall back to the other clues.</li>
+        <li><strong>It waits for stable displays.</strong> It restores once the displays have been stable for a few seconds. DisplayLink screens come back only when DisplayLink Manager brings them back, and I have not measured how that timing plays with the wait.</li>
+      </ul>
+      <p>It also cannot fix a monitor that stays black, and it does not touch DisplayLink's settings or permissions. Where it is tested is with external monitors that disconnect on sleep, lock or a dock, without DisplayLink. If you have a DisplayLink dock, the free trial lasts 14 days, with no account and no card, so try it on your desk before you pay $19 for it.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why do DisplayLink monitors behave differently on a Mac?</summary>
+          <p>They are driven in software by the DisplayLink Manager app, not by the Mac's own graphics outputs. DisplayLink says macOS requires the Screen Recording permission for its driver to work, and Plugable says the app must be running for DisplayLink monitors to work.</p>
+        </details>
+        <details>
+          <summary>Do DisplayLink monitors work at the login screen?</summary>
+          <p>DisplayLink says that with FileVault on, DisplayLink displays are not available at the FileVault login screen before sign-in. Its answer to whether you can use them before sign-in is: only if FileVault is disabled.</p>
+        </details>
+        <details>
+          <summary>My DisplayLink monitor stays black after sleep. What can I do?</summary>
+          <p>Update DisplayLink Manager first: release 18, from 4 December 2026, lists fixes for monitors that stayed blank after waking in clamshell mode and for HDMI monitors with no picture after wake. If it still happens, the steps in the page on monitors that do not wake behind a dock apply too.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays work with DisplayLink?</summary>
+          <p>I have not tested it with DisplayLink, and it has no special handling for it. Its port check reads the Mac's own display outputs, so it cannot use the port to tell identical DisplayLink monitors apart. I cannot promise how it behaves, so try it with the free trial before buying.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
