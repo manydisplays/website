@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixing windows after wake with Keyboard Maestro or Shortcuts (2026)</title>
+  <meta name="description" content="The do-it-yourself route for windows that move after sleep: what Keyboard Maestro's Wake and Display Layout Changed triggers and window actions can do, what Apple's Shortcuts automations offer, one MacRumors user's hide-everything macro, and when an app is simpler.">
+  <link rel="canonical" href="https://manydisplays.com/keyboard-maestro-shortcuts-windows-after-wake-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fixing windows after wake with Keyboard Maestro or Shortcuts">
+  <meta property="og:description" content="What Keyboard Maestro and Apple Shortcuts can do about windows after wake, and when an app is simpler.">
+  <meta property="og:url" content="https://manydisplays.com/keyboard-maestro-shortcuts-windows-after-wake-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can Keyboard Maestro put my windows back after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It can move named windows of named apps when a macro runs, and it has a Wake trigger and a Display Layout Changed trigger. You decide in advance where each window goes, so it puts back the layout you wrote into the macro, not what you had before the Mac slept. Keyboard Maestro 11 is a one-time US$36."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Apple's Shortcuts app do it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not on its own, as far as Apple documents it. The triggers listed in Apple's Shortcuts for Mac guide include time of day, apps, Wi-Fi and Bluetooth, but no wake, unlock or display change."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does hiding apps before sleep keep windows in place?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One MacRumors user wrote in 2024 that hidden apps kept their window positions, so they hide everything after five minutes of inactivity with Keyboard Maestro. Another MacRumors thread found the opposite for some setups: apps hidden with Command-H were the ones that came back shrunk. Try it on your own Mac."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use a macro and Many Displays together?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I would pick one. Both would move the same windows after a wake, and I have not tested them running together."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Fixing windows after wake with Keyboard Maestro or Shortcuts</h1>
+      <p class="updated">9 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">If you already own Keyboard Maestro, or you like building your own fixes, a macro is the obvious way to put windows back after the Mac wakes. It can work, with some effort and a few limits. This page covers what Keyboard Maestro's documentation says it can trigger on and do, what Apple's Shortcuts app offers, one MacRumors user's simpler trick, and when an app is less work. I make one of those apps, and I have not built or tested these macros for this page.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why a macro has to wait</a></li>
+          <li><a href="#km">Keyboard Maestro</a></li>
+          <li><a href="#hide">The hide-everything trick</a></li>
+          <li><a href="#shortcuts">Apple Shortcuts</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why a macro has to wait</h2>
+      <p>In <a href="https://forums.macrumors.com/threads/window-configuration-after-wake-form-sleep-multiple-monitors-delay.2344551/">a MacRumors thread from 2022</a>, a Mac Studio owner with one monitor on USB-C and one on HDMI described the core problem: the USB-C monitor wakes more slowly, and "the delay in one monitor causes the OS to move everything to monitor 2." Most of the time macOS spreads the windows out again, but "sometimes, the delay is too long and everything has to be repositioned."</p>
+      <p>That is what any do-it-yourself fix runs into. If a macro moves windows the moment the Mac wakes, the slow monitor may not be there yet, and the windows have nowhere to go. It has to wait until every monitor is back, and how long that takes depends on your monitors and dock.</p>
+
+      <h2 id="km">Keyboard Maestro</h2>
+      <p>Keyboard Maestro's documentation lists the pieces you need:</p>
+      <ul>
+        <li><strong>A Wake trigger.</strong> It "executes the macro when your Mac wakes from sleep." There are also Unlock and Login triggers.</li>
+        <li><strong>A Display Layout Changed trigger</strong> (version 9 and later). It "executes when the display layout changes, for example when you rearrange your monitors, add or remove a monitor, or change screen resolutions." That is closer to the real event than Wake, because it fires when a monitor comes back.</li>
+        <li><strong>A window action.</strong> Manipulate a Window can move or resize a window of a chosen app, picked by title, by its place in the window order, or as the front window, to a position and size you type in.</li>
+      </ul>
+      <p>So a macro can watch for the displays changing, wait, and move each window you listed to where you wrote it should go. The limits come from that last part: every app and window has to be in the macro, with its position written by hand, and you update the macro when your layout changes. Windows you opened during the day and did not add are left where macOS put them. Keyboard Maestro 11 is a one-time purchase of US$36, with a free trial, and needs macOS 10.13 or later.</p>
+      <p>Many people pair this with displayplacer to put the monitor arrangement back first. That chain is described in <a href="fix-windows-moving-after-sleep.html#scripts">every fix for windows moving after sleep</a>, and the arrangement half in <a href="displayplacer-fix-swapped-monitors-mac.html">fix swapped monitors with displayplacer</a>.</p>
+
+      <h2 id="hide">The hide-everything trick</h2>
+      <p>In the same MacRumors thread, a user with two LG 4K monitors posted in February 2024: "if you hide apps window positions are saved. So I created a script that is triggered after 5 minutes of inactivity and hides all the applications." They used Keyboard Maestro for it, plus a Stream Deck key to run it by hand. Their caveat: it "doesn't hide open Finder windows, so those tend to get moved to monitor 1."</p>
+      <p>It is cheap to try, but it is one person's result. <a href="mac-windows-shrink-lower-left-after-wake.html">Another MacRumors thread</a> found that apps hidden with Command-H were the ones hit hardest after a wake, coming back small in the lower-left corner. Which one you get seems to depend on the setup.</p>
+
+      <h2 id="shortcuts">Apple Shortcuts</h2>
+      <p>Apple's Shortcuts app on the Mac can run automations, but the triggers Apple lists in its Shortcuts for Mac guide are things like time of day, an app opening, Wi-Fi, Bluetooth, battery level and Do Not Disturb. There is no wake, unlock or display change trigger in that list. You can still build a shortcut and run it by hand or from a keyboard shortcut after you wake the Mac, but it will not run by itself at the right moment.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays does what the macro would, without the writing. It saves each window's display, position and size about 1.5 seconds after it moves, freezes saving on lock, sleep and display changes so it never saves the mess, waits until the displays have been stable for a few seconds, and then puts every window back, including windows you opened today. Before the windows, it also puts back the monitor arrangement, main display, resolution, refresh rate, rotation and HDR if macOS changed them.</p>
+      <p>Where a macro does more: Keyboard Maestro can launch apps, open documents and set up a whole workspace, and Many Displays never opens apps or windows. Many Displays also skips minimised, hidden and full-screen windows, so the hide-everything trick does not combine with it, and it cannot move windows between Spaces since macOS 14.5.</p>
+      <p>If you already have a macro that works, keep it. If you are about to write one, the free trial lasts 14 days, with no account and no card, and Many Displays is $19 one-time after that.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can Keyboard Maestro put my windows back after sleep?</summary>
+          <p>It can move named windows of named apps when a macro runs, and it has a Wake trigger and a Display Layout Changed trigger. You decide in advance where each window goes, so it puts back the layout you wrote into the macro, not what you had before the Mac slept. Keyboard Maestro 11 is a one-time US$36.</p>
+        </details>
+        <details>
+          <summary>Can Apple's Shortcuts app do it?</summary>
+          <p>Not on its own, as far as Apple documents it. The triggers listed in Apple's Shortcuts for Mac guide include time of day, apps, Wi-Fi and Bluetooth, but no wake, unlock or display change.</p>
+        </details>
+        <details>
+          <summary>Does hiding apps before sleep keep windows in place?</summary>
+          <p>One MacRumors user wrote in 2024 that hidden apps kept their window positions, so they hide everything after five minutes of inactivity with Keyboard Maestro. Another MacRumors thread found the opposite for some setups: apps hidden with Command-H were the ones that came back shrunk. Try it on your own Mac.</p>
+        </details>
+        <details>
+          <summary>Should I use a macro and Many Displays together?</summary>
+          <p>I would pick one. Both would move the same windows after a wake, and I have not tested them running together.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
