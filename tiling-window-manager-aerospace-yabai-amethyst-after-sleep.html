@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroSpace, yabai or Amethyst after sleep: why tiled windows land on one monitor (2026)</title>
+  <meta name="description" content="Tiling window managers on the Mac rebuild their layout when monitors come back, and their own issue trackers show what goes wrong after sleep. What AeroSpace, yabai and Amethyst users report, what each project offers, and why I would not run a restore app on top of a tiler.">
+  <link rel="canonical" href="https://manydisplays.com/tiling-window-manager-aerospace-yabai-amethyst-after-sleep.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AeroSpace, yabai or Amethyst after sleep: why tiled windows land on one monitor">
+  <meta property="og:description" content="What AeroSpace, yabai and Amethyst users report after sleep, what each project offers, and why a restore app is not the add-on.">
+  <meta property="og:url" content="https://manydisplays.com/tiling-window-manager-aerospace-yabai-amethyst-after-sleep.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does yabai put every window on the laptop screen after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In a yabai issue from 2019, a user's external monitor came back 10 to 20 seconds after the MacBook screen, and yabai laid every window out on the screen that was there. A maintainer suggested listening for the display_added signal to move windows to the monitor when it comes back. The issue is still open."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AeroSpace keep workspaces on the right monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Its guide has a workspace-to-monitor-force-assignment setting that pins each workspace to a monitor by position, by main or secondary, or by name. A 2024 issue reports a delay of 30 seconds or more with high CPU while AeroSpace resets workspaces after wake or a display change. I have not tested AeroSpace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it Amethyst or macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Amethyst's developer wrote in 2026 that they were not sure which parts of the wake issue were Amethyst and which were macOS. Users in that issue saw windows move after sleep with all kinds of monitors, and one found the cause was two identical monitors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I run Many Displays with a tiling window manager?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I would not. Both move the same windows after a wake, and AeroSpace hides windows of inactive workspaces off to a screen corner, which a restore app would see as a window position. I have not tested them together."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>AeroSpace, yabai or Amethyst after sleep: why tiled windows land on one monitor</h1>
+      <p class="updated">10 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Tiling window managers like AeroSpace, yabai and Amethyst arrange every window for you, so it hurts more when you wake the Mac and the whole layout is on one screen. Their issue trackers show the same pattern: macOS reports the monitors in a different order or later than expected, and the tiler rebuilds its layout from what it sees. This page covers what users and maintainers of each project wrote, what each one offers, and why my app is not the add-on for them. I have not tested any of the three.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why tilers get it wrong after sleep</a></li>
+          <li><a href="#yabai">yabai</a></li>
+          <li><a href="#aerospace">AeroSpace</a></li>
+          <li><a href="#amethyst">Amethyst</a></li>
+          <li><a href="#fixes">What helps</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why tilers get it wrong after sleep</h2>
+      <p>Most external monitors drop their link when the Mac sleeps, so to macOS they are unplugged and plugged in again. A tiler watches for that. When a monitor disappears, it moves that monitor's windows into the layout of a screen that is still there. When the monitor comes back, it has to decide which windows go back to it, and in what order the monitors now are. If the monitors come back late, one at a time, or swapped, as with <a href="identical-monitors-swap-after-sleep.html">two identical monitors</a>, the tiler builds its layout from the wrong picture.</p>
+
+      <h2 id="yabai">yabai</h2>
+      <p>In <a href="https://github.com/asmvik/yabai/issues/259">yabai issue 259</a>, opened in 2019 and still open, a MacBook user's external monitor came back 10 to 20 seconds after the laptop screen, and "Yabai lays all of the windows on the laptop screen, and the external monitor is empty." A maintainer replied that if the display disconnects and reconnects "there isn't much we can do", and suggested subscribing to the display_added signal to move windows to the monitor when it returns. The author shipped a change in 2020 that one user confirmed, then took back after an overnight sleep left the windows "all jumbled up on the primary monitor." Another user raised the sleep threshold so the layout broke only once a day.</p>
+      <p>yabai's README also notes that some of its features need System Integrity Protection partly disabled. Its developer makes no recommendation either way.</p>
+
+      <h2 id="aerospace">AeroSpace</h2>
+      <p>AeroSpace does not use macOS Spaces. Its guide explains that it emulates workspaces: windows of an inactive workspace "are placed outside the visible area of the screen, in the bottom right or left corner", and come back when you switch to it. For monitors, it has a setting to pin workspaces:</p>
+      <pre><code>workspace-to-monitor-force-assignment = {
+    1 = 1,          # Monitor sequence number from left to right
+    2 = 'main',     # Main monitor
+    3 = 'secondary' # Non-main monitor when there are two
+}</code></pre>
+      <p>That example is shortened from AeroSpace's guide, which also allows matching a monitor by name. Two issues show the rough edges. In <a href="https://github.com/nikitabobko/AeroSpace/issues/604">issue 604</a> (2024), a user with three monitors saw a delay of 30 seconds or more and high CPU use while AeroSpace reset its workspaces after waking or adding a display. In <a href="https://github.com/nikitabobko/AeroSpace/issues/336">issue 336</a>, a user pointed out that AeroSpace numbers monitors from left to right while other tools start from the main display, which matters when you write scripts around it.</p>
+
+      <h2 id="amethyst">Amethyst</h2>
+      <p>In <a href="https://github.com/ianyh/Amethyst/issues/1167">Amethyst issue 1167</a> (2021), windows ended up on other monitors after waking a Mac with three monitors. Others added the same, one after locking only for a few minutes, and one found that their two identical LG monitors were the cause and that replacing one with another brand fixed it. Another user said turning off "Displays have separate Spaces" did not help them. In April 2026 Amethyst's developer closed it, writing they were not sure what was Amethyst and what was macOS, and that it would need retesting.</p>
+      <p>In <a href="https://github.com/ianyh/Amethyst/issues/1282">issue 1282</a> (2022), a user with four screens lost all layouts after sleep or login, and concluded the DisplayLink driver was involved. Their partial fix was to start Amethyst 20 seconds after login with a delay app, so the monitors were there first.</p>
+
+      <h2 id="fixes">What helps</h2>
+      <ul>
+        <li><strong>Pin workspaces to monitors</strong> if your tiler supports it, like AeroSpace's force assignment, so the layout has a fixed target when a monitor returns.</li>
+        <li><strong>React to the monitor coming back</strong>, not to the wake. yabai's maintainers suggested the display_added signal for that.</li>
+        <li><strong>Keep the monitors from disconnecting.</strong> If they never drop their link, the tiler never has to rebuild. The settings for that are in <a href="mac-loses-window-positions-when-locked.html">why your Mac loses window positions when you lock it</a>.</li>
+        <li><strong>Fix identical monitors first.</strong> If two monitors swap, the tiler cannot know. See <a href="identical-monitors-swap-after-sleep.html">why two identical monitors swap places</a>.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays is built for people who place windows themselves. It remembers each window's display, position and size, freezes saving on lock and sleep, and once the displays have been stable for a few seconds it puts the arrangement, main display and every window back. With identical monitors it tells them apart by system UUID, then by port on Apple silicon, then by manufacture date, then by position.</p>
+      <p>With a tiler, I would not add it. Both would move the same windows after a wake. For three minutes after a restore my app also undoes moves nobody asked for, and a tiler's moves would look like that. AeroSpace's hidden workspaces sit in a screen corner, which my app would see as real window positions. I have not tested any of these combinations, and I would rather say so than have you find out. If your tiler handles the windows and only the monitor arrangement swaps, <a href="displayplacer-fix-swapped-monitors-mac.html">displayplacer</a> is a free fix for that part.</p>
+      <p>If you place windows by hand and are tired of putting them back, Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why does yabai put every window on the laptop screen after sleep?</summary>
+          <p>In a yabai issue from 2019, a user's external monitor came back 10 to 20 seconds after the MacBook screen, and yabai laid every window out on the screen that was there. A maintainer suggested listening for the display_added signal to move windows to the monitor when it comes back. The issue is still open.</p>
+        </details>
+        <details>
+          <summary>Does AeroSpace keep workspaces on the right monitor?</summary>
+          <p>Its guide has a workspace-to-monitor-force-assignment setting that pins each workspace to a monitor by position, by main or secondary, or by name. A 2024 issue reports a delay of 30 seconds or more with high CPU while AeroSpace resets workspaces after wake or a display change. I have not tested AeroSpace.</p>
+        </details>
+        <details>
+          <summary>Is it Amethyst or macOS?</summary>
+          <p>Amethyst's developer wrote in 2026 that they were not sure which parts of the wake issue were Amethyst and which were macOS. Users in that issue saw windows move after sleep with all kinds of monitors, and one found the cause was two identical monitors.</p>
+        </details>
+        <details>
+          <summary>Can I run Many Displays with a tiling window manager?</summary>
+          <p>I would not. Both move the same windows after a wake, and AeroSpace hides windows of inactive workspaces off to a screen corner, which a restore app would see as a window position. I have not tested them together.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
