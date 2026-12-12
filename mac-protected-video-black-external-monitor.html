@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protected video shows black on an external monitor on a Mac (2026)</title>
+  <meta name="description" content="Streaming or purchased video plays sound but shows a black picture when an external monitor or a DisplayLink dock is connected. What DisplayLink, Netflix and Apple document, what to swap, and why a window app cannot fix it.">
+  <link rel="canonical" href="https://manydisplays.com/mac-protected-video-black-external-monitor.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Protected video shows black on an external monitor on a Mac">
+  <meta property="og:description" content="Why streaming video goes black with an external monitor or a DisplayLink dock, and what to try.">
+  <meta property="og:url" content="https://manydisplays.com/mac-protected-video-black-external-monitor.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is the video black but the sound plays?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That is how protected video usually fails. DisplayLink describes exactly that: with DisplayLink screens connected, some protected content in services like Netflix, Disney+ or Amazon Prime may not play, and the video stays black while the audio keeps playing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does one DisplayLink screen affect the others?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, according to DisplayLink: as soon as one DisplayLink screen is connected, protected content becomes unavailable on all screens, including the Mac's own."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Netflix need on a Mac with an external monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For Ultra HD, Netflix's Mac page says each connected external display must run at least 60Hz at UHD or 4K and be connected with an HDCP 2.2 rated cable. The page does not say what happens when one display does not meet that."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Many Displays fix it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Protected video depends on the connection, the cable and the driver, not on where windows are. My app moves windows and restores display settings, and it does not touch any of that."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Protected video shows black on an external monitor on a Mac</h1>
+      <p class="updated">12 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You press play and hear the show, but the picture is black. It works on the laptop alone, and fails once an external monitor or a dock is connected. Someone asked about this on Product Hunt this week, after the page on DisplayLink docks. This page covers what DisplayLink, Netflix and Apple document, what to try, and plainly that my app does not help with this one. I have not tested every service and setup.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why protected video goes black</a></li>
+          <li><a href="#displaylink">With a DisplayLink dock</a></li>
+          <li><a href="#cable">With a normal cable or dock</a></li>
+          <li><a href="#fixes">What to try, in order</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why protected video goes black</h2>
+      <p>Streaming services and stores protect their video so it is only shown on connections that are allowed to carry it. The protection on the cable is called HDCP. When the Mac cannot confirm that every screen showing the video is on an allowed connection, the service can refuse to show the picture while the sound keeps playing. Which rule applies depends on the service, the resolution and the browser or app, so the same monitor can work with one service and not with another.</p>
+
+      <h2 id="displaylink">With a DisplayLink dock</h2>
+      <p>DisplayLink docks draw their screens in software, and DisplayLink's support article on protected video is direct about the result:</p>
+      <ul>
+        <li>"When DisplayLink screens are connected some protected content in iTunes, HBO, Amazon Prime, Netflix, Disney+, YouTube TV or Udemy and other applications may not play."</li>
+        <li>"In those cases the video would remain black while audio is still playing."</li>
+        <li>"as soon as one DisplayLink screen is connected, protected content becomes unavailable on all screens."</li>
+      </ul>
+      <p>That last point surprises people: the built-in screen stops playing it too. DisplayLink's suggestions are to disconnect the DisplayLink screens while you watch, try another browser, or turn off hardware acceleration in the browser. The release notes for DisplayLink Manager 18, from 4 December 2026, still list it as a limitation. More on how DisplayLink works in <a href="displaylink-dock-mac-monitors-after-sleep.html">DisplayLink docks on a Mac</a>.</p>
+
+      <h2 id="cable">With a normal cable or dock</h2>
+      <p>Without DisplayLink, the cable and adapter matter. Netflix's page for the Mac says that for Ultra HD, "If connecting to one or more external displays, each connected display must have a minimum 60Hz refresh rate and UHD/4K resolution, and be connected using a HDCP 2.2 rated video cable." It also needs a Mac with Apple silicon or a T2 chip, a built-in UHD-capable display and the latest Safari. The page does not say what happens when one of the displays falls short.</p>
+      <p>Apple's page on external displays that stay dark or at a low resolution points at the same suspects for picture problems in general: a cable or adapter that does not support the display, and hubs or docks. It suggests connecting the display directly to a port on the Mac.</p>
+
+      <h2 id="fixes">What to try, in order</h2>
+      <ul>
+        <li><strong>Watch with only the built-in screen.</strong> If it plays, the problem is the external connection, not your account or the app.</li>
+        <li><strong>Unplug DisplayLink screens</strong> while you watch, since one of them blocks protected video on every screen.</li>
+        <li><strong>Connect the monitor directly</strong> to a port on the Mac, skipping the dock or adapter.</li>
+        <li><strong>Swap the cable</strong> for one rated for HDCP 2.2 if you want 4K from a service that asks for it. Checking which modes the Mac is actually offered is covered in <a href="external-monitor-low-resolution-cable-mac.html">external monitor stuck at a low resolution</a>.</li>
+        <li><strong>Try the service's own app or another browser.</strong> DisplayLink suggests that too, and services can treat browsers differently.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays puts windows back on their display after sleep, unlock or a reconnect, and restores the arrangement, main display, resolution, refresh rate, rotation and HDR. Whether a service shows protected video depends on the connection, the cable and the DisplayLink driver, and my app does not touch any of them. I would rather say that plainly than have you try it for this.</p>
+      <p>Where it can matter: if the video player window keeps ending up on the wrong screen after a wake, that part it does fix. More in <a href="fix-windows-moving-after-sleep.html">every fix for windows moving after sleep</a>.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why is the video black but the sound plays?</summary>
+          <p>That is how protected video usually fails. DisplayLink describes exactly that: with DisplayLink screens connected, some protected content in services like Netflix, Disney+ or Amazon Prime may not play, and the video stays black while the audio keeps playing.</p>
+        </details>
+        <details>
+          <summary>Does one DisplayLink screen affect the others?</summary>
+          <p>Yes, according to DisplayLink: as soon as one DisplayLink screen is connected, protected content becomes unavailable on all screens, including the Mac's own.</p>
+        </details>
+        <details>
+          <summary>What does Netflix need on a Mac with an external monitor?</summary>
+          <p>For Ultra HD, Netflix's Mac page says each connected external display must run at least 60Hz at UHD or 4K and be connected with an HDCP 2.2 rated cable. The page does not say what happens when one display does not meet that.</p>
+        </details>
+        <details>
+          <summary>Can Many Displays fix it?</summary>
+          <p>No. Protected video depends on the connection, the cable and the driver, not on where windows are. My app moves windows and restores display settings, and it does not touch any of that.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
