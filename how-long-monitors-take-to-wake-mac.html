@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How long monitors take to come back after a Mac wakes, and why a fixed delay fails (2026)</title>
+  <meta name="description" content="After a wake, external monitors reconnect one at a time and at different speeds. What users and tool developers report, one real wake from my own desk, why a fixed wait in a script breaks, and how waiting for stable displays works instead.">
+  <link rel="canonical" href="https://manydisplays.com/how-long-monitors-take-to-wake-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How long monitors take to come back after a Mac wakes, and why a fixed delay fails">
+  <meta property="og:description" content="Why monitors come back at different speeds after wake, and what a script should wait for instead of a fixed delay.">
+  <meta property="og:url" content="https://manydisplays.com/how-long-monitors-take-to-wake-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long do external monitors take to come back after wake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It varies by monitor, cable and dock. A yabai user saw an external monitor come back 10 to 20 seconds after the MacBook screen, and a Mac Studio owner found the USB-C monitor slower than the HDMI one. On my own desk, in one wake, the first of two monitors appeared about 3.5 seconds after macOS reported a display, and the second about 3 seconds later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a delay that works for every setup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Any fixed delay is a guess: too short and the slow monitor is not back yet, too long and you wait for nothing every time. Reacting to the displays changing, and waiting until they stop changing, adapts to each wake."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I see when my displays turned on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "pmset -g log shows a history of sleeps, wakes and power events, including lines when the display is turned on and off. It does not show each external monitor reconnecting on its own."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does Many Displays wait?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It waits until the displays have stopped changing for about 2.5 seconds, and at least 3 seconds after a wake, then restores in a few quick passes. If a monitor reconnects later, the wait starts again. The timings are in Tuning.swift in its source."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>How long monitors take to come back after a Mac wakes, and why a fixed delay fails</h1>
+      <p class="updated">13 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Every script that puts windows back after sleep has a wait in it, and the question that keeps coming up is how long. Someone asked it on Product Hunt this week. The honest answer is that there is no single number: monitors come back one at a time, and how long each takes depends on the monitor, the cable and the dock. This page covers what people report, one real wake from my own desk, why a fixed delay breaks, and what to wait for instead.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#reports">What people report</a></li>
+          <li><a href="#desk">One wake on my desk</a></li>
+          <li><a href="#fixed">Why a fixed delay fails</a></li>
+          <li><a href="#instead">What to wait for instead</a></li>
+          <li><a href="#check">Checking your own Mac</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="reports">What people report</h2>
+      <ul>
+        <li><strong>10 to 20 seconds behind the laptop.</strong> In <a href="https://github.com/asmvik/yabai/issues/259">yabai issue 259</a>, a MacBook user wrote that the MacBook wakes first, "with the external screen coming in 10-20 seconds later." Another user there said it took much longer with two external monitors, especially 5K ones.</li>
+        <li><strong>The USB-C monitor is slower.</strong> In <a href="https://forums.macrumors.com/threads/window-configuration-after-wake-form-sleep-multiple-monitors-delay.2344551/">a MacRumors thread</a>, a Mac Studio owner with one monitor on USB-C and one on HDMI found the USB-C one slower, and that "the delay in one monitor causes the OS to move everything to monitor 2."</li>
+        <li><strong>Docks add their own wait.</strong> In <a href="https://github.com/ianyh/Amethyst/issues/1282">an Amethyst issue</a>, a user with four screens on a DisplayLink dock started their window manager 20 seconds after login so the monitors were there first.</li>
+      </ul>
+
+      <h2 id="desk">One wake on my desk</h2>
+      <p>My app logs every display change, so I can show one real wake from a Mac mini with two identical 2560 x 1440 monitors, from 13 December 2026:</p>
+      <ul>
+        <li>At 03:36:12 macOS reported a single 1920 x 1080 display, which is neither of my monitors.</li>
+        <li>About 3.5 seconds later, the first monitor was there.</li>
+        <li>About 3 seconds after that, the second one.</li>
+        <li>The windows were restored about 12 seconds after the first display appeared, once nothing had changed for a few seconds.</li>
+      </ul>
+      <p>That is one wake, not a measurement of anything in general. Other wakes in the same log look different, which is the point.</p>
+
+      <h2 id="fixed">Why a fixed delay fails</h2>
+      <p>A script that waits a fixed time after wake has two ways to go wrong. If the wait is shorter than the slowest monitor, the script moves windows while that monitor is still missing, so they land on the screen that is there, the same mess you started with. If the wait is long enough for the worst wake, you sit through it every time, even when the monitors were back in two seconds. And the first display macOS reports may not be a real monitor at all, as in the wake above.</p>
+
+      <h2 id="instead">What to wait for instead</h2>
+      <ul>
+        <li><strong>React to the displays changing, not to the wake.</strong> Keyboard Maestro has a Display Layout Changed trigger and yabai has a display_added signal, as covered in <a href="keyboard-maestro-shortcuts-windows-after-wake-mac.html">fixing windows after wake with a macro</a> and <a href="tiling-window-manager-aerospace-yabai-amethyst-after-sleep.html">tiling window managers after sleep</a>.</li>
+        <li><strong>Wait until they stop changing.</strong> Each monitor that comes back is another change. Start the wait again after every one, and act only after a few quiet seconds.</li>
+        <li><strong>Check the count.</strong> If you know you have three monitors, a script can wait until three are there, with a time limit for the day one is unplugged.</li>
+        <li><strong>Make the monitors come back faster</strong>, or not leave at all. Plugging the slow one straight into the Mac or keeping the displays from sleeping while locked helps. See <a href="mac-loses-window-positions-when-locked.html">why your Mac loses window positions when you lock it</a>.</li>
+      </ul>
+
+      <h2 id="check">Checking your own Mac</h2>
+      <pre><code>pmset -g log | grep "Display is turned"</code></pre>
+      <p>pmset's manual describes -g log as "a history of sleeps, wakes, and other power management events." The Display is turned on and off lines show when macOS powered the displays, not when each external monitor reconnected, so they give you the start of the wait, not its end. The end you see by eye, or in the log of whatever tool you use.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays does not use a fixed delay. It freezes saving on lock, sleep and display changes, then waits until the displays have stopped changing for about 2.5 seconds, and at least 3 seconds after a wake. Every monitor that reconnects starts that wait again. Then it puts back the arrangement and settings if macOS changed them, and every window, in a few quick passes over the next few seconds, because macOS keeps nudging windows for a while. The exact timings are in Tuning.swift in its source.</p>
+      <p>Where it does not help: it cannot make a monitor wake faster or wake at all, and if one never comes back, its windows stay where macOS put them until it does. It also cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How long do external monitors take to come back after wake?</summary>
+          <p>It varies by monitor, cable and dock. A yabai user saw an external monitor come back 10 to 20 seconds after the MacBook screen, and a Mac Studio owner found the USB-C monitor slower than the HDMI one. On my own desk, in one wake, the first of two monitors appeared about 3.5 seconds after macOS reported a display, and the second about 3 seconds later.</p>
+        </details>
+        <details>
+          <summary>Is there a delay that works for every setup?</summary>
+          <p>No. Any fixed delay is a guess: too short and the slow monitor is not back yet, too long and you wait for nothing every time. Reacting to the displays changing, and waiting until they stop changing, adapts to each wake.</p>
+        </details>
+        <details>
+          <summary>How do I see when my displays turned on?</summary>
+          <p>pmset -g log shows a history of sleeps, wakes and power events, including lines when the display is turned on and off. It does not show each external monitor reconnecting on its own.</p>
+        </details>
+        <details>
+          <summary>How long does Many Displays wait?</summary>
+          <p>It waits until the displays have stopped changing for about 2.5 seconds, and at least 3 seconds after a wake, then restores in a few quick passes. If a monitor reconnects later, the wait starts again. The timings are in Tuning.swift in its source.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
