@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Mac turned on mirroring by itself after wake: how to turn it off and keep it off (2026)</title>
+  <meta name="description" content="You wake the Mac and two monitors that were side by side now show the same thing. How to turn mirroring off in System Settings or with the keyboard, the shortcut that turns it on by accident, how to lock it in with BetterDisplay or displayplacer, and what Many Displays does.">
+  <link rel="canonical" href="https://manydisplays.com/mac-mirroring-turns-on-after-wake.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Your Mac turned on mirroring by itself after wake: how to turn it off and keep it off">
+  <meta property="og:description" content="Two monitors that were extended now show the same picture. How to turn mirroring off, the shortcut that turns it on by accident, and how to keep it off.">
+  <meta property="og:url" content="https://manydisplays.com/mac-mirroring-turns-on-after-wake.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I turn off mirroring on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open System Settings, click Displays, click the monitor's name, and in the Use as pop-up menu choose an option other than mirroring. If you have more than one display connected, Command plus the Brightness Down key also turns mirroring on or off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my monitors start mirroring?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple does not document a reason for macOS turning mirroring on after a reconnect. One cause that is documented is the keyboard: Command plus Brightness Down, or Command F1 on many keyboards, turns mirroring on or off, so a stray press does it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I stop it happening again?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not with a setting in macOS. BetterDisplay Pro has Configuration Protection, which can keep a display unmirrored. displayplacer can put back a saved layout, including no mirroring, from a script."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays turn mirroring off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, if macOS turned it on after a monitor reconnected and the same monitors were extended in a layout it saved before. It never undoes mirroring after a plain unlock, so mirroring you turned on yourself for a presentation stays. The menu item Restore Display Setup After Wake turns this off."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Your Mac turned on mirroring by itself after wake: how to turn it off and keep it off</h1>
+      <p class="updated">14 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You left two monitors side by side, the Mac slept, and now both show the same picture, or one of them copies the laptop screen. That is mirroring, and macOS sometimes turns it on when a monitor reconnects. Apple does not say why. This page covers how to turn it off, a shortcut that turns it on by accident, two tools that can keep it off, and where my app fits.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#off">Turn mirroring off</a></li>
+          <li><a href="#shortcut">The shortcut that does it by accident</a></li>
+          <li><a href="#keep">Keeping it off</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="off">Turn mirroring off</h2>
+      <p>Apple's guide, <a href="https://support.apple.com/guide/mac-help/extend-mirror-mac-desktop-multiple-displays-mchlb5f905a1/mac">Extend or mirror your Mac desktop across multiple displays</a>, gives the steps:</p>
+      <ol>
+        <li>Choose Apple menu, System Settings, then click Displays in the sidebar.</li>
+        <li>Click the name of the monitor, open the Use as pop-up menu, and choose an option other than mirroring.</li>
+      </ol>
+      <p>The same guide says that to mirror only some displays, you set them all up as extended first, then hold Option and drag one display icon onto another. So if only two of three monitors are mirrored, that is the arrangement to check.</p>
+      <p>Turning mirroring off can leave the monitors in the wrong order or with the wrong main display. If that happens, see <a href="displayplacer-fix-swapped-monitors-mac.html">fixing swapped monitors with displayplacer</a>.</p>
+
+      <h2 id="shortcut">The shortcut that does it by accident</h2>
+      <p>Apple's <a href="https://support.apple.com/en-us/102650">Mac keyboard shortcuts</a> page lists: "Command-Brightness Down: Turn video mirroring on or off when your Mac is connected to more than one display." On many keyboards Brightness Down is the F1 key, so Command F1 does it. If you have set the top row to act as standard function keys, it takes Fn as well.</p>
+      <p>Two things follow. If mirroring turned on while you were at the keyboard, a stray press is the likeliest cause. And the same shortcut is the quickest way to turn it off again.</p>
+
+      <h2 id="keep">Keeping it off</h2>
+      <p>macOS has no setting that says never mirror. Two tools can put it back for you. I have not tested either for this case.</p>
+      <ul>
+        <li><strong>BetterDisplay.</strong> Its guide describes <a href="https://betterdisplay.pro/guide/interface-reference/app-menu/device-menu/configuration-protection/">Configuration Protection</a>: "If macOS keeps changing your display settings, use Configuration Protection to save the ones you want to keep." For mirroring, it can save "Keep unmirrored" for a display. Each protection is off by default, and having BetterDisplay restore a setting automatically needs the Pro licence. More in <a href="betterdisplay-monitors-swap-after-sleep-mac.html">BetterDisplay and monitors that swap after sleep</a>.</li>
+        <li><strong>displayplacer.</strong> This free command line tool prints your current layout with <code>displayplacer list</code> and applies it again from a script. In its syntax, mirrored screens are joined with a plus sign in one id, so a saved layout with one id per screen puts them back as extended. Its README also warns that macOS sometimes changes the screen ids when monitors wake in a different order, so a saved command can stop matching.</li>
+      </ul>
+      <p>Both act after the fact: the monitors mirror for a moment, then the tool undoes it.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>After a monitor reconnects, Many Displays checks whether macOS turned on mirroring for displays that were extended in a layout it saved before. If so, it turns mirroring off, waits for the displays to settle, then puts back the arrangement, main display, resolution, refresh rate, rotation and HDR if they changed, and then the windows. You can turn this off with the menu item Restore Display Setup After Wake.</p>
+      <p>Where it does not help: it only does this after a reconnection, never after a plain unlock, so mirroring you turn on yourself for a presentation stays. It does not turn mirroring off for a combination of monitors it has not seen extended before, and it does not stop the Command Brightness Down shortcut. It also cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How do I turn off mirroring on a Mac?</summary>
+          <p>Open System Settings, click Displays, click the monitor's name, and in the Use as pop-up menu choose an option other than mirroring. If you have more than one display connected, Command plus the Brightness Down key also turns mirroring on or off.</p>
+        </details>
+        <details>
+          <summary>Why did my monitors start mirroring?</summary>
+          <p>Apple does not document a reason for macOS turning mirroring on after a reconnect. One cause that is documented is the keyboard: Command plus Brightness Down, or Command F1 on many keyboards, turns mirroring on or off, so a stray press does it.</p>
+        </details>
+        <details>
+          <summary>Can I stop it happening again?</summary>
+          <p>Not with a setting in macOS. BetterDisplay Pro has Configuration Protection, which can keep a display unmirrored. displayplacer can put back a saved layout, including no mirroring, from a script.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays turn mirroring off?</summary>
+          <p>Yes, if macOS turned it on after a monitor reconnected and the same monitors were extended in a layout it saved before. It never undoes mirroring after a plain unlock, so mirroring you turned on yourself for a presentation stays. The menu item Restore Display Setup After Wake turns this off.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
