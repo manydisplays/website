@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving a window to the other monitor with the keyboard on a Mac (2026)</title>
+  <meta name="description" content="macOS has no default shortcut to send a window to another display. What it does have: a Move to menu item you can give a shortcut, tiling shortcuts that stay on the same screen, and free tools with a next display command. Where each one falls short.">
+  <link rel="canonical" href="https://manydisplays.com/move-window-to-other-monitor-keyboard-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moving a window to the other monitor with the keyboard on a Mac">
+  <meta property="og:description" content="No default shortcut, but a menu item you can give one, and free tools with a next display command. What works and where each falls short.">
+  <meta property="og:url" content="https://manydisplays.com/move-window-to-other-monitor-keyboard-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a built-in shortcut to move a window to another monitor on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No default one. The Move to item with your display's name, in the green button menu and in the Window menu of many apps, can be given a shortcut in System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do the Fn Control arrow tiling shortcuts move windows to the other screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple's tiling shortcuts, such as Fn Control Left Arrow, place the window on a part of the screen. Apple's pages describe them for the screen and do not describe moving to another display."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my shortcut not work in some apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "App Shortcuts only work for menu commands that exist, typed exactly as they appear. Some apps do not have the Move to item in their Window menu. Firefox was missing it for years, and a MacMost reader reported the same for Adobe apps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays add a shortcut to move windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It puts windows back after sleep, unlock or reconnecting monitors. Its only shortcuts are to restore or save the layout now. When you move a window yourself, it saves the new position within about 1.5 seconds."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Moving a window to the other monitor with the keyboard on a Mac</h1>
+      <p class="updated">15 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">With two or three monitors you end up dragging windows across them all day. macOS has no default keyboard shortcut for sending a window to another display, and Apple has added a lot of window shortcuts lately, so it is easy to assume one is there. This page covers what macOS has, how to give it a shortcut, the free tools that do it, and what my app does not do here.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#builtin">What macOS has</a></li>
+          <li><a href="#shortcut">Give Move to a shortcut</a></li>
+          <li><a href="#tiling">The tiling shortcuts stay on one screen</a></li>
+          <li><a href="#tools">Free tools with a next display command</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="builtin">What macOS has</h2>
+      <p>Hold the pointer over the green button at the top left of a window. With more than one display connected, the menu has an item named Move to followed by the name of the other display, for example Move to LG UltraFine in <a href="https://www.raycast.com/guides/how-to-move-a-window-to-another-monitor-on-mac">Raycast's guide</a>. Many apps also list the same item in their Window menu.</p>
+      <p>That is a mouse action. Apple's <a href="https://support.apple.com/guide/mac-help/mac-window-tiling-icons-keyboard-shortcuts-mchl9674d0b0/mac">list of window tiling shortcuts</a> has no entry for moving a window to another display.</p>
+
+      <h2 id="shortcut">Give Move to a shortcut</h2>
+      <p>macOS lets you give a shortcut to any menu command. Apple's steps are in <a href="https://support.apple.com/guide/mac-help/create-keyboard-shortcuts-for-apps-mchlp2271/mac">Create keyboard shortcuts for apps</a>:</p>
+      <ol>
+        <li>Open System Settings, Keyboard, Keyboard Shortcuts, then App Shortcuts.</li>
+        <li>Click the add button and choose All Applications.</li>
+        <li>In Menu title, type the command exactly as it appears in the Window menu, for example Move to LG UltraFine. Apple says to type it "exactly as the command appears in the app."</li>
+        <li>Choose a key combination that nothing else uses.</li>
+      </ol>
+      <p>The limits are real:</p>
+      <ul>
+        <li><strong>One shortcut per display name.</strong> Each monitor has its own Move to item, so two monitors need two shortcuts. <a href="https://macmost.com/?p=32084">MacMost's video on this</a> uses Command Option Right Arrow and Command Option Left Arrow for the two directions.</li>
+        <li><strong>Identical monitors share a name.</strong> A reader on that MacMost page pointed out that with two of the same monitor, the shortcut cannot tell them apart.</li>
+        <li><strong>Only apps that have the item.</strong> Apple says "You can create keyboard shortcuts only for existing menu commands." Firefox did not have it in its Window menu for years (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1734292">Mozilla bug 1734292</a>, since fixed), and a MacMost reader found it missing in Adobe apps.</li>
+        <li><strong>The wording can change.</strong> A Mozilla engineer noted in the same bug that "the menu string has changed between macOS versions." If a shortcut stops working after an update, check the exact text in the menu again.</li>
+      </ul>
+
+      <h2 id="tiling">The tiling shortcuts stay on one screen</h2>
+      <p>Since macOS 15 Sequoia, Apple has <a href="https://support.apple.com/guide/mac-help/tile-app-windows-mchlef287e5d/mac">window tiling</a> with shortcuts such as Fn Control Left Arrow for the left half, Fn Control F to fill and Fn Control R to return to the previous size. Apple's pages describe them in terms of the screen the window is on and say nothing about moving to another display, so do not expect Fn Control Right Arrow to push a window onto the next monitor.</p>
+
+      <h2 id="tools">Free tools with a next display command</h2>
+      <p>I have not tested these for this page. What their own documentation says:</p>
+      <ul>
+        <li><strong>Rectangle</strong> has next-display and previous-display actions in <a href="https://github.com/rxhanson/Rectangle">its README</a>, and an option for windows to cross to the next display on repeated left or right half. More on Rectangle in <a href="rectangle-magnet-windows-after-sleep-mac.html">why Rectangle and Magnet do not put windows back after sleep</a>.</li>
+        <li><strong>Raycast</strong> has Move to Next Display and Move to Previous Display. Its guide says moving windows between displays is free and only custom window commands need Raycast Pro.</li>
+      </ul>
+      <p>Both work in apps whose Window menu has no Move to item, because they move the window directly instead of using the menu.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays does not add a shortcut to move windows between monitors, and it is not meant to replace Rectangle or Raycast. It does something else: it puts every window back where you left it after sleep, unlock or reconnecting monitors. When you move a window yourself, with the mouse or any of the shortcuts above, it saves the new position within about 1.5 seconds, so the next restore uses it. Its own shortcuts only restore or save the layout now, and you can change or turn them off in its settings.</p>
+      <p>Where it does not help: moving windows by hand during the day, and windows in apps you have not opened yet. It also cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is there a built-in shortcut to move a window to another monitor on a Mac?</summary>
+          <p>No default one. The Move to item with your display's name, in the green button menu and in the Window menu of many apps, can be given a shortcut in System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts.</p>
+        </details>
+        <details>
+          <summary>Do the Fn Control arrow tiling shortcuts move windows to the other screen?</summary>
+          <p>Apple's tiling shortcuts, such as Fn Control Left Arrow, place the window on a part of the screen. Apple's pages describe them for the screen and do not describe moving to another display.</p>
+        </details>
+        <details>
+          <summary>Why does my shortcut not work in some apps?</summary>
+          <p>App Shortcuts only work for menu commands that exist, typed exactly as they appear. Some apps do not have the Move to item in their Window menu. Firefox was missing it for years, and a MacMost reader reported the same for Adobe apps.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays add a shortcut to move windows?</summary>
+          <p>No. It puts windows back after sleep, unlock or reconnecting monitors. Its only shortcuts are to restore or save the layout now. When you move a window yourself, it saves the new position within about 1.5 seconds.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
