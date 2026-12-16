@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A TV as a second Mac display: where your windows go when you turn the TV off (2026)</title>
+  <meta name="description" content="Turn off a TV used as a Mac display and one of two things happens: the Mac keeps it as a dark display with your windows on it, or it sees the TV disconnect and moves them. Why it depends on the TV, how to get windows back, and what Many Displays does when the TV returns.">
+  <link rel="canonical" href="https://manydisplays.com/tv-second-display-mac-windows-when-tv-off.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A TV as a second Mac display: where your windows go when you turn the TV off">
+  <meta property="og:description" content="Some TVs stay connected when off and keep your windows on a dark screen, others disconnect and macOS moves them. What to do in each case.">
+  <meta property="og:url" content="https://manydisplays.com/tv-second-display-mac-windows-when-tv-off.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are my windows still on the TV after I turned it off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some TVs stay detected when they are off or in standby. The Mac still sees a display there, so it leaves the windows on it. A MacRumors user found their display stayed detected when off unless they switched it to another input."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my windows move to the other screen when I turned the TV off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With other TVs the Mac sees the TV disconnect, the same as pulling the cable, and macOS moves its windows to the display that is left."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I get the windows back from a TV that is off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Switch the TV to another input or unplug it so the Mac stops seeing it, or turn it back on and move the windows. If the Mac does not see the TV when you need it, hold Option in Displays settings and click Detect Displays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays bring the windows back to the TV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the Mac sees the TV disconnect and reconnect, it should put the windows back once the displays are stable, as it does for monitors. I have not tested it with a TV. If the TV never disconnects, nothing changes for the Mac, so there is nothing to restore."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>A TV as a second Mac display: where your windows go when you turn the TV off</h1>
+      <p class="updated">16 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">A TV over HDMI makes a big second screen for a Mac. Turning it off is where it gets odd: sometimes your windows stay on a TV that shows nothing, sometimes they all land on the other screen. Which one you get depends on the TV, not on macOS settings. This page covers why, how to get the windows back in each case, and what my app can and cannot do with a TV.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#two">Two things can happen</a></li>
+          <li><a href="#why">Why it depends on the TV</a></li>
+          <li><a href="#fix">Getting the windows back</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="two">Two things can happen</h2>
+      <ul>
+        <li><strong>The TV stays connected.</strong> The Mac still sees a display, so the arrangement does not change and windows you left on the TV stay there, on a screen you cannot see. In <a href="https://forums.macrumors.com/threads/mac-mini-pro-detects-tv-hdmi-when-tv-is-off.2415707/">a MacRumors thread from January 2024</a>, the owner of an M2 Pro Mac mini wrote that it "detects my TV (HDMI) even when it's off."</li>
+        <li><strong>The TV disconnects.</strong> The Mac sees the same thing as pulling the cable. macOS moves the TV's windows to the display that is left.</li>
+      </ul>
+
+      <h2 id="why">Why it depends on the TV</h2>
+      <p>The TV decides what it tells the computer when it is turned off or switched to another input. In the same MacRumors thread, another user put it plainly: "Not every device "turns off" its input when it's shut off," and their LG display "is detected when off, unless I switch the input to another source." Amazon's documentation for Fire TV devices, which plug into TVs over HDMI, says the same from the other side: smart TVs "might choose not to notify" the device that another input was selected, "or even that the TV was turned off."</p>
+      <p>So two TVs on the same Mac can behave differently, and the same TV can behave differently in standby than when it is unplugged from the wall.</p>
+
+      <h2 id="fix">Getting the windows back</h2>
+      <p>If the windows are stuck on a TV that is off:</p>
+      <ul>
+        <li><strong>Switch the TV to another input</strong>, as the MacRumors user found, or unplug it from the wall. If the Mac stops seeing it, macOS moves the windows to the screen that is left.</li>
+        <li><strong>Turn the TV back on</strong> and move the windows before you turn it off. Hold the pointer over a window's green button and use the Move to item with your other display's name.</li>
+        <li><strong>Keep the Mac from seeing it at all.</strong> One reply in that thread suggests an HDMI switch box set to an empty output, so the Mac sees nothing connected. I have not tried this.</li>
+      </ul>
+      <p>If the TV is on but the Mac does not show it, Apple's <a href="https://support.apple.com/guide/mac-help/connect-an-external-display-mchl7c7ebe08/mac">external display guide</a> says to open Displays in System Settings, "Press and hold the Option key to make the Detect Displays button appear," then click it. More on screens that stay dark in <a href="monitors-not-waking-behind-dock-mac.html">monitors that do not wake behind a dock</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays keeps one layout per combination of displays. If the Mac sees the TV disconnect, it freezes saving so the moved windows are never recorded as your layout. When the TV comes back and the displays have been stable for a few seconds, it puts each window back on its display, including the TV, and the arrangement and resolution if macOS changed them.</p>
+      <p>Where it does not help: I have not tested it with a TV, only with monitors. If the TV stays connected while it is off, nothing changes for the Mac, so there is nothing for the app to do and your windows stay on the dark TV. It does not turn the TV on or off, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why are my windows still on the TV after I turned it off?</summary>
+          <p>Some TVs stay detected when they are off or in standby. The Mac still sees a display there, so it leaves the windows on it. A MacRumors user found their display stayed detected when off unless they switched it to another input.</p>
+        </details>
+        <details>
+          <summary>Why did my windows move to the other screen when I turned the TV off?</summary>
+          <p>With other TVs the Mac sees the TV disconnect, the same as pulling the cable, and macOS moves its windows to the display that is left.</p>
+        </details>
+        <details>
+          <summary>How do I get the windows back from a TV that is off?</summary>
+          <p>Switch the TV to another input or unplug it so the Mac stops seeing it, or turn it back on and move the windows. If the Mac does not see the TV when you need it, hold Option in Displays settings and click Detect Displays.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays bring the windows back to the TV?</summary>
+          <p>If the Mac sees the TV disconnect and reconnect, it should put the windows back once the displays are stable, as it does for monitors. I have not tested it with a TV. If the TV never disconnects, nothing changes for the Mac, so there is nothing to restore.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
