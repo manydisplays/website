@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Shift and True Tone on an external monitor: what works on a Mac (2026)</title>
+  <meta name="description" content="Night Shift works on external monitors, with results that depend on the monitor. True Tone only adjusts most external monitors while a MacBook's lid is open, so closing the lid changes how the screen looks. What Apple says, and why Many Displays does not touch colour.">
+  <link rel="canonical" href="https://manydisplays.com/night-shift-true-tone-external-monitor-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Night Shift and True Tone on an external monitor: what works on a Mac">
+  <meta property="og:description" content="Night Shift works on external monitors but looks different on each. True Tone needs a MacBook with the lid open for most monitors. What Apple says.">
+  <meta property="og:url" content="https://manydisplays.com/night-shift-true-tone-external-monitor-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Night Shift work on an external monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Apple says Night Shift performance on external displays depends on the characteristics of the display, so the same setting can look warmer on one monitor than on another."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did True Tone stop working when I closed my MacBook?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple says True Tone can adjust external displays up to 32 inches, excluding TVs and projectors, when connected to a Mac laptop with its lid open, or to an iMac introduced in 2020 or later. With the lid closed, a third-party monitor gets no True Tone."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which external displays have their own True Tone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple lists Apple Studio Display, Studio Display XDR and Pro Display XDR, which use built-in ambient light sensors when connected to a compatible Mac."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays restore Night Shift, True Tone or colour?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It does not touch Night Shift, True Tone, colour profiles or brightness. It restores the arrangement, resolution, refresh rate, rotation and HDR if macOS changed them after a reconnect, and the windows."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Night Shift and True Tone on an external monitor: what works on a Mac</h1>
+      <p class="updated">17 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">A common complaint with a MacBook and an external monitor: the colours on the monitor look different from one day to the next, or warmer on the laptop than on the monitor. Two Apple features are often behind it, Night Shift and True Tone, and they work differently on external screens. This page covers what Apple says about each, why closing the lid changes things, and why my app stays out of colour.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#nightshift">Night Shift on external monitors</a></li>
+          <li><a href="#truetone">True Tone on external monitors</a></li>
+          <li><a href="#lid">Why closing the lid changes the colours</a></li>
+          <li><a href="#check">What to check</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="nightshift">Night Shift on external monitors</h2>
+      <p>Night Shift shifts the colours toward the warm end in the evening. Apple's <a href="https://support.apple.com/en-us/102191">Night Shift article</a> says it is available on Macs introduced in 2012 or later and that "Night Shift performance on external displays depends on the characteristics of the display." So it does apply to external monitors, but the same setting can look stronger on one monitor than on the built-in screen or another monitor.</p>
+      <p>The settings are in System Settings, Displays, Night Shift. You can schedule it from sunset to sunrise, which needs Location Services, set custom times, or turn it on until a time. Apple's <a href="https://support.apple.com/guide/mac-help/use-night-shift-mchl97bc676d/mac">Mac User Guide</a> also has it in Control Center, under Display.</p>
+
+      <h2 id="truetone">True Tone on external monitors</h2>
+      <p>True Tone adjusts colour and intensity to the light in the room, using a light sensor. Apple's <a href="https://support.apple.com/en-us/102147">True Tone article</a> separates two cases:</p>
+      <ul>
+        <li><strong>Apple displays with their own sensor.</strong> "Apple Studio Display, Studio Display XDR, and Pro Display XDR use built-in ambient light sensors to support True Tone when the display is connected to a compatible Mac computer."</li>
+        <li><strong>Other monitors.</strong> "True Tone can also adjust external displays up to 32 inches, excluding TVs and projectors, when connected to a Mac laptop computer with its lid open, or to an iMac introduced in 2020 or later."</li>
+      </ul>
+      <p>The setting is in System Settings, Displays, after you select the display. Apple notes that it "appears only for displays that support True Tone," so if you do not see it for a monitor, that monitor is not covered in your current setup.</p>
+
+      <h2 id="lid">Why closing the lid changes the colours</h2>
+      <p>For a third-party monitor, True Tone depends on the laptop being open. Close the lid and use the MacBook with only the external monitor, and that monitor falls outside what Apple describes, so it stops being adjusted to the room. Open the lid again and it comes back. That alone can make the same monitor look different in the morning with the lid open and in the afternoon with it closed. More on that setup in <a href="macbook-closed-lid-external-monitor.html">using a MacBook closed with an external monitor</a>.</p>
+      <p>A Mac mini or Mac Studio is not on Apple's list for third-party monitors at all, so there True Tone only works with the Apple displays that have their own sensor.</p>
+
+      <h2 id="check">What to check</h2>
+      <ul>
+        <li><strong>Turn both off for a day.</strong> If the colours stay the same, Night Shift and True Tone were the cause. If not, look at the colour profile.</li>
+        <li><strong>Check the profile.</strong> In System Settings, Displays, the Color profile menu shows what macOS is using for each monitor. If it changes after sleep, see <a href="mac-monitor-color-profile-changes-after-sleep.html">monitor colour profile changes after sleep</a>.</li>
+        <li><strong>Compare with the lid open and closed</strong> if you use a MacBook, since that switches True Tone for most monitors.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays does not touch Night Shift, True Tone, colour profiles or brightness. After a monitor reconnects it puts back the arrangement, main display, resolution, refresh rate, rotation and HDR if macOS changed them, then every window. Colour is left to macOS and the monitor.</p>
+      <p>Where it does help: if the change you see after wake is HDR turning off or a lower resolution, not colour, those are restored. See <a href="mac-hdr-turns-off-after-sleep.html">HDR turning off after sleep</a>. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does Night Shift work on an external monitor?</summary>
+          <p>Yes. Apple says Night Shift performance on external displays depends on the characteristics of the display, so the same setting can look warmer on one monitor than on another.</p>
+        </details>
+        <details>
+          <summary>Why did True Tone stop working when I closed my MacBook?</summary>
+          <p>Apple says True Tone can adjust external displays up to 32 inches, excluding TVs and projectors, when connected to a Mac laptop with its lid open, or to an iMac introduced in 2020 or later. With the lid closed, a third-party monitor gets no True Tone.</p>
+        </details>
+        <details>
+          <summary>Which external displays have their own True Tone?</summary>
+          <p>Apple lists Apple Studio Display, Studio Display XDR and Pro Display XDR, which use built-in ambient light sensors when connected to a compatible Mac.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays restore Night Shift, True Tone or colour?</summary>
+          <p>No. It does not touch Night Shift, True Tone, colour profiles or brightness. It restores the arrangement, resolution, refresh rate, rotation and HDR if macOS changed them after a reconnect, and the windows.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
