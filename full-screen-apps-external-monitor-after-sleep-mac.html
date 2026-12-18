@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full-screen apps on an external monitor after sleep: why they do not come back (2026)</title>
+  <meta name="description" content="A full-screen app lives in its own Space on its display. When that monitor goes away, macOS takes the app out of full screen and the Space is gone. What Apple documents, what one developer saw when unplugging, why Fill is a better choice than full screen on a monitor that sleeps, and what Many Displays skips.">
+  <link rel="canonical" href="https://manydisplays.com/full-screen-apps-external-monitor-after-sleep-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Full-screen apps on an external monitor after sleep: why they do not come back">
+  <meta property="og:description" content="Full-screen apps live in their own Space. When the monitor goes away, so does the Space. Why Fill is safer on a monitor that sleeps.">
+  <meta property="og:url" content="https://manydisplays.com/full-screen-apps-external-monitor-after-sleep-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What happens to a full-screen app when its monitor disconnects?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple does not document it. The developer of OmacVM, a Mac app, reproduced it while fixing a crash and wrote that macOS takes the windows out of full screen. Plan on making the app full screen again by hand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I keep a big window on the monitor without full screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use Fill instead. Apple's tiling shortcut Fn Control F makes the window fill the screen while the menu bar and Dock stay visible, and the window stays a normal window on the desktop, not a separate Space."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Split View on an external monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple says that to use apps in Split View on other displays, the Displays have separate Spaces option must be turned on in Desktop and Dock settings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays restore full-screen apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It skips full-screen windows, and since macOS 14.5 it cannot move windows between Spaces. Windows that fill the screen without being full screen are normal windows, and it restores those."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Full-screen apps on an external monitor after sleep: why they do not come back</h1>
+      <p class="updated">18 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You keep a video call, a terminal or a game in full screen on the external monitor. The Mac sleeps or you undock, and when the monitor comes back the app is no longer full screen there. It is a normal window somewhere else, or on the laptop. Full screen works differently from an ordinary window on a Mac, and that difference is why it does not come back. This page covers what Apple documents, what is known about the disconnect, and the setting I would use instead.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#space">A full-screen app is a Space</a></li>
+          <li><a href="#disconnect">When the monitor goes away</a></li>
+          <li><a href="#fill">Use Fill instead of full screen</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="space">A full-screen app is a Space</h2>
+      <p>Apple's guide to <a href="https://support.apple.com/guide/mac-help/work-in-multiple-spaces-mh14112/mac">working in multiple spaces</a> says: "If you use the app full screen, it appears in its own space." It shows up in the Spaces bar of Mission Control next to your desktops, on the display where you made it full screen.</p>
+      <p>Split View is the same kind of thing. Apple's <a href="https://support.apple.com/guide/mac-help/use-split-view-mchl4fbe2921/mac">Split View page</a> says it "is created in a new desktop space," and that to use it on other displays, "make sure the "Displays have separate Spaces" option is turned on in Desktop &amp; Dock settings." If you turned that option off, see <a href="displays-have-separate-spaces-mac.html">what turning off Displays have separate Spaces changes</a>.</p>
+
+      <h2 id="disconnect">When the monitor goes away</h2>
+      <p>Apple does not document what happens to a full-screen Space when its display disconnects. The clearest account I found is from a developer fixing a crash. In <a href="https://github.com/gillesgoetsch/OmacVM/issues/402">an OmacVM issue</a> from October 2026, the maintainer reproduced unplugging a display under a full-screen window and wrote that "macOS takes the windows out of full screen." That is one developer's reproduction, not Apple documentation, but it matches what people describe.</p>
+      <p>That fits what you see after sleep: monitors on DisplayPort, Thunderbolt and many docks disconnect when the Mac sleeps, the app leaves full screen, and its Space goes with it. I have not found anything showing macOS putting it back in full screen when the monitor returns, so plan on doing that by hand.</p>
+
+      <h2 id="fill">Use Fill instead of full screen</h2>
+      <p>If you mostly want the app to take the whole monitor, Fill does that without creating a Space. Apple's <a href="https://support.apple.com/guide/mac-help/mac-window-tiling-icons-keyboard-shortcuts-mchl9674d0b0/mac">window tiling shortcuts</a> list Fn Control F for Fill, and the <a href="https://support.apple.com/guide/mac-help/use-apps-in-full-screen-mchl9c21d2be/mac">full screen page</a> explains the difference: with maximize "the window expands, but the menu bar and the Dock remain visible."</p>
+      <ul>
+        <li><strong>Full screen</strong>: its own Space, no menu bar, gone when the monitor disconnects.</li>
+        <li><strong>Fill</strong>: a normal window on the desktop, menu bar and Dock visible, moved like any other window when the monitor goes and comes back.</li>
+      </ul>
+      <p>Other things that help without an app: exit full screen before you undock, and keep the monitor from disconnecting while the Mac is locked. See <a href="mac-loses-window-positions-when-locked.html">why your Mac loses window positions when you lock it</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays skips full-screen windows: it does not try to move them or put them back, and since macOS 14.5 it cannot move windows between Spaces at all. So it will not make an app full screen again on the monitor.</p>
+      <p>Where it helps: a window set to Fill is an ordinary window, so after sleep, unlock or reconnecting monitors it goes back to its monitor, position and size like every other window. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What happens to a full-screen app when its monitor disconnects?</summary>
+          <p>Apple does not document it. The developer of OmacVM, a Mac app, reproduced it while fixing a crash and wrote that macOS takes the windows out of full screen. Plan on making the app full screen again by hand.</p>
+        </details>
+        <details>
+          <summary>How do I keep a big window on the monitor without full screen?</summary>
+          <p>Use Fill instead. Apple's tiling shortcut Fn Control F makes the window fill the screen while the menu bar and Dock stay visible, and the window stays a normal window on the desktop, not a separate Space.</p>
+        </details>
+        <details>
+          <summary>Can I use Split View on an external monitor?</summary>
+          <p>Apple says that to use apps in Split View on other displays, the Displays have separate Spaces option must be turned on in Desktop and Dock settings.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays restore full-screen apps?</summary>
+          <p>No. It skips full-screen windows, and since macOS 14.5 it cannot move windows between Spaces. Windows that fill the screen without being full screen are normal windows, and it restores those.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
