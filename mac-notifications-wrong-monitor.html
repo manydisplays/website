@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac notifications show up on the wrong monitor: they follow the main display (2026)</title>
+  <meta name="description" content="macOS has no setting for which monitor shows notifications. They follow the main display, the one with the menu bar, so they move when the main display moves, including after sleep. How to check it, how to change it, and what Many Displays puts back.">
+  <link rel="canonical" href="https://manydisplays.com/mac-notifications-wrong-monitor.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac notifications show up on the wrong monitor: they follow the main display">
+  <meta property="og:description" content="There is no setting for it: notifications follow the main display. How to check which one that is, how to change it, and why it moves after sleep.">
+  <meta property="og:url" content="https://manydisplays.com/mac-notifications-wrong-monitor.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I choose which monitor shows notifications on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not directly. Notifications appear on the main display, the one with the menu bar. To move them, make the other monitor the main display in System Settings, Displays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my notifications move to the laptop screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most likely the main display changed. macOS can move the main display to another monitor after sleep or a reconnect, and notifications go with it. In Terminal, system_profiler SPDisplaysDataType shows which display is marked Main Display: Yes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does changing the main display move anything else?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The menu bar moves with it, and with Displays have separate Spaces turned off, Apple says the Dock appears only on the main display. One writer also found the desktop rearranged when they moved the menu bar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays fix notifications on the wrong monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only when the cause is macOS changing the main display after a reconnect. It puts the main display back, so notifications return to it. It has no setting for notifications themselves."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac notifications show up on the wrong monitor: they follow the main display</h1>
+      <p class="updated">19 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You work on the big monitor in front of you and notifications keep popping up on the laptop screen off to the side, or they were on the right monitor yesterday and today they are not. macOS has no setting called "show notifications on this display." This page covers what decides it, how to change it, why it changes by itself, and where my app fits.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#rule">Notifications follow the main display</a></li>
+          <li><a href="#change">Changing the main display</a></li>
+          <li><a href="#moves">Why it changes by itself</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="rule">Notifications follow the main display</h2>
+      <p>Apple's <a href="https://support.apple.com/guide/mac-help/get-notifications-mchle7f8a9b0/mac">notifications guide</a> only says banners "appear in the top-right corner of your screen" and does not say which screen. The answer comes from people who went looking. <a href="https://eshop.macsales.com/blog/59320-how-to-move-notifications-from-one-monitor-to-another-on-a-mac/">OWC's Rocket Yard blog</a> put it in five words: "Notifications appear where Menu Bar is." <a href="https://dev.to/jimzandueta/macos-moving-your-notification-to-a-different-display-17bi">A developer writing on DEV</a> found the same: after moving the menu bar, their 27 inch display "became my main monitor (displaying notifications)." Both posts are from 2020 and use the older System Preferences names, and the idea is simple: the display with the menu bar is the main display, and that is where notifications go.</p>
+      <p>To see which one it is, run this in Terminal:</p>
+      <pre><code>system_profiler SPDisplaysDataType | grep -E "Main Display|Online"</code></pre>
+      <p>The display marked Main Display: Yes is the one with the menu bar.</p>
+
+      <h2 id="change">Changing the main display</h2>
+      <ol>
+        <li>Open System Settings, then Displays.</li>
+        <li>Select the monitor you want, and in its Use as menu make it the main display. Or, in the arrangement, drag the white menu bar onto that monitor.</li>
+      </ol>
+      <p>Things move with it. The menu bar goes to that monitor, and Apple's <a href="https://support.apple.com/guide/mac-help/change-desktop-dock-settings-mchlp1119/mac">Desktop &amp; Dock settings page</a> says that with Displays have separate Spaces turned off, "the Dock appears only on the main display." The DEV writer also warned that moving the menu bar "will rearrange your desktop," so tidy up first if you keep files on it. More on the Dock in <a href="mac-dock-moves-to-other-monitor.html">the Dock jumping to the other monitor</a>.</p>
+
+      <h2 id="moves">Why it changes by itself</h2>
+      <p>If notifications were on the right monitor and then were not, the main display probably moved. macOS can hand the main display to another monitor after sleep or a reconnect, especially with identical monitors or a monitor that disconnects while the Mac sleeps. That is covered in detail, with fixes like displayplacer and BetterDisplay, in <a href="mac-main-display-switches-after-sleep.html">the main display switching after sleep</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays has no notification setting. What it does: after a monitor reconnects, if macOS changed the arrangement or the main display, it puts them back, then every window. When the main display returns to the right monitor, so do the notifications. You can turn that part off with the menu item Restore Display Setup After Wake.</p>
+      <p>Where it does not help: if you want notifications on a monitor that is not your main display, macOS has no way to do that, and neither does my app. It only puts back a main display that macOS changed, it never picks one for you, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can I choose which monitor shows notifications on a Mac?</summary>
+          <p>Not directly. Notifications appear on the main display, the one with the menu bar. To move them, make the other monitor the main display in System Settings, Displays.</p>
+        </details>
+        <details>
+          <summary>Why did my notifications move to the laptop screen?</summary>
+          <p>Most likely the main display changed. macOS can move the main display to another monitor after sleep or a reconnect, and notifications go with it. In Terminal, system_profiler SPDisplaysDataType shows which display is marked Main Display: Yes.</p>
+        </details>
+        <details>
+          <summary>Does changing the main display move anything else?</summary>
+          <p>Yes. The menu bar moves with it, and with Displays have separate Spaces turned off, Apple says the Dock appears only on the main display. One writer also found the desktop rearranged when they moved the menu bar.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays fix notifications on the wrong monitor?</summary>
+          <p>Only when the cause is macOS changing the main display after a reconnect. It puts the main display back, so notifications return to it. It has no setting for notifications themselves.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
