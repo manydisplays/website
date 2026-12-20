@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Control and your monitors: where the iPad or second Mac sits in the arrangement (2026)</title>
+  <meta name="description" content="Universal Control puts an iPad or another Mac next to your monitors in Displays settings, but it is not a display: it shares your keyboard and mouse, and windows stay on their own device. How to set its edge, the three settings that matter, how it differs from Sidecar, and why Many Displays leaves it alone.">
+  <link rel="canonical" href="https://manydisplays.com/universal-control-display-arrangement-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Universal Control and your monitors: where the iPad or second Mac sits in the arrangement">
+  <meta property="og:description" content="An iPad or second Mac in your Displays arrangement is not a display. How to set its edge, the settings that matter, and how it differs from Sidecar.">
+  <meta property="og:url" content="https://manydisplays.com/universal-control-display-arrangement-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I drag a Mac window onto the iPad with Universal Control?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple describes dragging and dropping content between devices, such as files and photos, and says each device shows its own screen and apps. It does not describe moving windows across. To put Mac windows on an iPad, Apple points to Sidecar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the pointer cross to the iPad on the wrong side?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple says the direction you move the pointer when you first connect decides which side is used. Fix it in System Settings, Displays, Arrange, by dragging the iPad or Mac to the left, right or below your displays."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop the pointer from jumping to the other device by accident?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Displays, Advanced, turn off Push through the edge of a display to connect a nearby Mac or iPad. You can still connect from Control Center, under Display, Link Keyboard and Mouse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays handle Universal Control devices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. They are not displays of your Mac, so it does not arrange them or move windows onto them. It keeps working on your real monitors as usual. I have not tested it alongside Universal Control."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Universal Control and your monitors: where the iPad or second Mac sits in the arrangement</h1>
+      <p class="updated">20 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Open Displays settings with Universal Control on and your iPad or second Mac shows up next to your monitors, as if it were another screen. It is not. It is a separate device that borrows your keyboard and mouse. That difference explains most of the confusion: the pointer crossing on the wrong side, windows that will not go across, and the arrangement looking odd. This page covers what Apple says and where my app fits, which is mostly not at all.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#what">What Universal Control is</a></li>
+          <li><a href="#edge">Setting the edge it uses</a></li>
+          <li><a href="#settings">The three settings that matter</a></li>
+          <li><a href="#sidecar">When you want Sidecar instead</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What Universal Control is</h2>
+      <p>Apple's <a href="https://support.apple.com/guide/mac-help/keyboard-mouse-control-mac-ipad-mchl412faecf/mac">Mac User Guide</a> says each device "shows its own screen and apps," and you can "drag and drop between them, move the pointer between screens, and enter text on any device." Apple's <a href="https://support.apple.com/en-us/102459">support article</a> lists the requirements:</p>
+      <ul>
+        <li>macOS Monterey 12.4 or later and iPadOS 15.4 or later.</li>
+        <li>The same Apple Account on each device, with two-factor authentication.</li>
+        <li>"Each device must be within 10 meters (30 feet) of each other and have Bluetooth, Wi-Fi, and Handoff turned on."</li>
+        <li>One Mac and up to two other Macs or iPads.</li>
+      </ul>
+      <p>What goes across is content you drag, like a file or a photo, and your typing. Apple does not describe moving a Mac window onto the iPad.</p>
+
+      <h2 id="edge">Setting the edge it uses</h2>
+      <p>The first time you connect, the side is chosen for you. The guide says: "The direction in which you move the pointer when establishing the Universal Control connection determines which side of the display you use to move the pointer across devices."</p>
+      <p>To change it, open System Settings, Displays, click Arrange, and drag the device. Apple says you can put an iPad or Mac "to their left, to their right, or below them," and "A Mac display can also be positioned above other displays."</p>
+
+      <h2 id="settings">The three settings that matter</h2>
+      <p>In System Settings, Displays, click Advanced. Apple lists:</p>
+      <ul>
+        <li><strong>Allow your pointer and keyboard to move between any nearby Mac or iPad.</strong> The main switch.</li>
+        <li><strong>Push through the edge of a display to connect a nearby Mac or iPad.</strong> Turn this off if the pointer keeps landing on the iPad when you only meant to reach the edge of a monitor. You can still connect from Control Center, under Display, Link Keyboard and Mouse.</li>
+        <li><strong>Automatically reconnect to any nearby Mac or iPad.</strong> The guide says the devices "automatically reconnect whenever they're close to each other and their screens are unlocked."</li>
+      </ul>
+      <p>To disconnect everything at once, Apple gives Control Option Command Delete.</p>
+
+      <h2 id="sidecar">When you want Sidecar instead</h2>
+      <p>If what you want is Mac windows on the iPad, that is a different feature. The support article says: "To use your iPad to extend or mirror the desktop of your Mac, use Sidecar." With Sidecar the iPad is a real display of your Mac, and windows can move onto it, which also means they can be stranded when it disconnects. See <a href="ipad-sidecar-second-display-mac-windows.html">iPad as a second display with Sidecar</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It leaves Universal Control alone. An iPad or Mac linked this way is not a display of your Mac, so Many Displays does not arrange it, does not save windows for it and cannot move windows onto it. Your real monitors work as usual: after sleep, unlock or a reconnect, it puts back their arrangement and settings if macOS changed them, then every window.</p>
+      <p>Where it does not help: it does not fix the edge Universal Control uses, reconnect devices or change any of the settings above. I have not tested it alongside Universal Control. It also cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can I drag a Mac window onto the iPad with Universal Control?</summary>
+          <p>Apple describes dragging and dropping content between devices, such as files and photos, and says each device shows its own screen and apps. It does not describe moving windows across. To put Mac windows on an iPad, Apple points to Sidecar.</p>
+        </details>
+        <details>
+          <summary>Why does the pointer cross to the iPad on the wrong side?</summary>
+          <p>Apple says the direction you move the pointer when you first connect decides which side is used. Fix it in System Settings, Displays, Arrange, by dragging the iPad or Mac to the left, right or below your displays.</p>
+        </details>
+        <details>
+          <summary>How do I stop the pointer from jumping to the other device by accident?</summary>
+          <p>In Displays, Advanced, turn off Push through the edge of a display to connect a nearby Mac or iPad. You can still connect from Control Center, under Display, Link Keyboard and Mouse.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays handle Universal Control devices?</summary>
+          <p>No. They are not displays of your Mac, so it does not arrange them or move windows onto them. It keeps working on your real monitors as usual. I have not tested it alongside Universal Control.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
