@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The pointer gets stuck at the edge between two monitors on a Mac (2026)</title>
+  <meta name="description" content="The mouse pointer only crosses from one monitor to the next where the two touch in the Displays arrangement. Why monitors of different sizes leave dead edges, a known problem with the main display at the end of three screens, how to line them up, and what Many Displays puts back after wake.">
+  <link rel="canonical" href="https://manydisplays.com/mouse-pointer-stuck-between-monitors-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The pointer gets stuck at the edge between two monitors on a Mac">
+  <meta property="og:description" content="The pointer only crosses where two monitors touch in Displays settings. How to line them up, and the three-monitor case that sticks.">
+  <meta property="og:url" content="https://manydisplays.com/mouse-pointer-stuck-between-monitors-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why can't my mouse move to the other monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The pointer only crosses where the displays touch in System Settings, Displays, Arrange. If one monitor is taller or set higher than the other, the part of the edge that does not touch acts as a wall. Line them up in Arrange the way they sit on your desk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the pointer get stuck with three monitors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Edovia, which makes the Screens app, says that with three or more displays, setting the main display at either end can cause the cursor to get stuck on one display, due to a macOS issue. Their fix is to move the menu bar to the middle display."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did the pointer start sticking after my Mac woke up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the arrangement changed during the wake, the monitors may now touch in a different place or be swapped. Check Displays, Arrange, and put them back where they belong."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays fix a stuck pointer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only when macOS changed the arrangement after a monitor reconnected. It puts the arrangement and main display back, then the windows. It does not change an arrangement you set yourself."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>The pointer gets stuck at the edge between two monitors on a Mac</h1>
+      <p class="updated">21 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You push the mouse toward the other monitor and it stops at the edge, as if there were a wall. Move it up or down a bit and it goes through. Nothing is broken: the pointer follows the picture in Displays settings, not your desk. This page covers how that works, the three-monitor case that is a real macOS problem, why it can start after a wake, and where my app helps.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">The pointer follows the arrangement</a></li>
+          <li><a href="#fix">Lining the monitors up</a></li>
+          <li><a href="#three">Three monitors and the main display</a></li>
+          <li><a href="#wake">When it starts after a wake</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">The pointer follows the arrangement</h2>
+      <p>macOS treats your monitors as rectangles placed next to each other in System Settings, Displays, Arrange. The pointer can only pass where two rectangles share an edge. <a href="https://www.raycast.com/guides/how-to-move-a-window-to-another-monitor-on-mac">Raycast's guide</a> puts it simply: "The pointer only crosses where the screens touch in that diagram."</p>
+      <p>That is why a laptop screen next to a large monitor feels sticky. The laptop is shorter, so only part of the monitor's edge touches it. Above or below that part, there is nothing to cross into.</p>
+
+      <h2 id="fix">Lining the monitors up</h2>
+      <ol>
+        <li>Open System Settings, Displays, and click Arrange.</li>
+        <li>Drag each display to where it sits on your desk. Apple's <a href="https://support.apple.com/en-bn/guide/mac-help/mchlp1321/10.15/mac/10.15">older guide to the arrangement</a> says: "Drag any of the displays to a different position. You can also drag the menu bar to any display."</li>
+        <li>Slide the smaller display up or down so the part that touches is where you usually cross, for example level with the bottom edges if both monitors stand on the desk.</li>
+      </ol>
+      <p>Apple's <a href="https://support.apple.com/en-us/102459">Universal Control article</a> describes the same idea for nearby devices: arranging them adjusts "where your devices think they are relative to each other." If the monitors seem swapped, so the pointer leaves the right side and appears on the left screen, see <a href="three-monitors-swap-after-wake-mac.html">three monitors that swap after wake</a>.</p>
+
+      <h2 id="three">Three monitors and the main display</h2>
+      <p>There is one case that is not about lining up. Edovia, the maker of the Screens remote desktop app, has a <a href="https://help.edovia.com/en/screens-5/troubleshooting/multiple-displays-arrangement">help page</a> on it: with three or more displays, "avoid setting the main display at either end. This can cause the cursor to get stuck on one of the displays due to a macOS issue." Their fix is to move the menu bar to the middle display. They also say they reported it to Apple in 2020 and "the issue remains unresolved."</p>
+
+      <h2 id="wake">When it starts after a wake</h2>
+      <p>If the pointer crossed fine yesterday and sticks today, the arrangement probably changed. macOS can swap identical monitors, move the main display or forget positions when monitors reconnect after sleep. Open Arrange and check that the picture still matches the desk. More on why that happens in <a href="mac-main-display-switches-after-sleep.html">the main display switching after sleep</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>After a monitor reconnects, if macOS swapped the arrangement or moved the main display, Many Displays puts them back, one step at a time, then every window. That brings back the edges you had, and with them where the pointer crosses. You can turn this part off with the menu item Restore Display Setup After Wake.</p>
+      <p>Where it does not help: an arrangement you set yourself is left as it is, so if the monitors do not touch where you need them to, you have to line them up in Arrange. It does not fix the three-monitor problem above, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why can't my mouse move to the other monitor?</summary>
+          <p>The pointer only crosses where the displays touch in System Settings, Displays, Arrange. If one monitor is taller or set higher than the other, the part of the edge that does not touch acts as a wall. Line them up in Arrange the way they sit on your desk.</p>
+        </details>
+        <details>
+          <summary>Why does the pointer get stuck with three monitors?</summary>
+          <p>Edovia, which makes the Screens app, says that with three or more displays, setting the main display at either end can cause the cursor to get stuck on one display, due to a macOS issue. Their fix is to move the menu bar to the middle display.</p>
+        </details>
+        <details>
+          <summary>Why did the pointer start sticking after my Mac woke up?</summary>
+          <p>If the arrangement changed during the wake, the monitors may now touch in a different place or be swapped. Check Displays, Arrange, and put them back where they belong.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays fix a stuck pointer?</summary>
+          <p>Only when macOS changed the arrangement after a monitor reconnected. It puts the arrangement and main display back, then the windows. It does not change an arrangement you set yourself.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
