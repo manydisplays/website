@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac screenshots with several monitors: one file per screen, and how to get just one (2026)</title>
+  <meta name="description" content="Shift Command 3 on a Mac with two monitors saves two files, one per screen. How to capture or record only the monitor you want, the Terminal command that picks a display by number, where the files go, and why Many Displays has nothing to do with it.">
+  <link rel="canonical" href="https://manydisplays.com/mac-screenshot-multiple-monitors.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac screenshots with several monitors: one file per screen, and how to get just one">
+  <meta property="og:description" content="Shift Command 3 saves one file per monitor. How to capture or record only the one you want, with the keyboard or from Terminal.">
+  <meta property="og:url" content="https://manydisplays.com/mac-screenshot-multiple-monitors.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does my Mac take two screenshots at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shift Command 3 captures the entire screen, and with several monitors macOS saves one file per screen. Two monitors give you two files."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I screenshot only one monitor on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press Shift Command 5, choose Capture Entire Screen and click the monitor you want. In Terminal, screencapture -D 2 followed by a file name captures the second display, where 1 is the main one."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I capture a single window on the second monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press Shift Command 4, then the Space bar, move the camera pointer over the window and click. Hold Option while you click to leave out the window's shadow."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays take or organise screenshots?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It puts windows back on their monitors after sleep, unlock or a reconnect. It does not capture the screen, and it does not ask for the Screen Recording permission."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac screenshots with several monitors: one file per screen, and how to get just one</h1>
+      <p class="updated">22 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You press Shift Command 3 to grab what is in front of you and two files land on the desktop, one of them a picture of your mail on the other monitor. That is how macOS works with several screens, and Apple's screenshot pages do not mention it. This page covers what each shortcut captures, how to get only one monitor, and how to do it from Terminal. My app plays no part in this one.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#shortcuts">What each shortcut captures</a></li>
+          <li><a href="#one">Capturing only one monitor</a></li>
+          <li><a href="#terminal">Picking a display from Terminal</a></li>
+          <li><a href="#recording">Screen recordings</a></li>
+          <li><a href="#files">Where the files go</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="shortcuts">What each shortcut captures</h2>
+      <ul>
+        <li><strong>Shift Command 3</strong> captures the entire screen, and with several monitors that means all of them. MacPaw's <a href="https://macpaw.com/how-to/take-screenshot-mac">screenshot guide</a> says: "If you use multiple displays, it will take a different image for each screen."</li>
+        <li><strong>Shift Command 4</strong> gives you a crosshair to drag over an area.</li>
+        <li><strong>Shift Command 4, then Space</strong> turns the pointer into a camera. Click a window on any monitor to capture only that window. Apple's <a href="https://support.apple.com/en-us/102646">screenshot page</a> adds that holding Option while you click leaves out the window's shadow.</li>
+        <li><strong>Shift Command 5</strong> opens the Screenshot toolbar, with buttons for the entire screen, a window or a portion, for both pictures and recordings.</li>
+      </ul>
+
+      <h2 id="one">Capturing only one monitor</h2>
+      <p>Use the toolbar. Press Shift Command 5, choose Capture Entire Screen, then click the monitor you want. Apple's pages do not describe that last click. It comes from <a href="https://www.screensnap.pro/blog/screenshot-only-one-monitor">a guide by ScreenSnap Pro</a>, which sells a screenshot app: "Choose Capture Entire Screen, then click the display you want."</p>
+      <p>If you only need one app, Shift Command 4 and Space is quicker, and you do not have to crop anything afterwards.</p>
+
+      <h2 id="terminal">Picking a display from Terminal</h2>
+      <p>macOS includes a command called screencapture. Its manual says -D captures "from the display specified. 1 is main, 2 secondary, etc." To capture the second monitor:</p>
+      <pre><code>screencapture -D 2 ~/Desktop/second.png</code></pre>
+      <p>To capture only the main one, -m does it:</p>
+      <pre><code>screencapture -m ~/Desktop/main.png</code></pre>
+      <p>Without those options you give it one file name per monitor. The manual describes the files as "where to save the screen capture, 1 file per screen." I checked it on my Mac with two monitors and macOS 26.6.2: with three names, it wrote two files.</p>
+      <p>The first time, macOS may ask you to allow Terminal to record the screen.</p>
+
+      <h2 id="recording">Screen recordings</h2>
+      <p>Recordings start from the same Shift Command 5 toolbar, with Record Entire Screen or Record Selected Portion. Apple's <a href="https://support.apple.com/en-us/102618">recording page</a> says recording a selected window needs macOS Tahoe 26 or later. It does not say which monitor Record Entire Screen uses when you have several, so make a short test before you record something you cannot repeat. Recording a portion avoids the question, because you draw the area yourself.</p>
+      <p>To stop, click the Stop button in the menu bar or press Command Control Esc.</p>
+
+      <h2 id="files">Where the files go</h2>
+      <p>By default, on the desktop, with the date and time in the name. To change it, press Shift Command 5, open Options and pick another place under Save to. If two files per capture are filling your desktop, a separate folder helps.</p>
+      <p>If a video comes out black in the capture or on the monitor itself, that is a different matter. See <a href="mac-protected-video-black-external-monitor.html">protected video on an external monitor</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays never captures the screen, does not change where screenshots go, and does not ask for the Screen Recording permission. The one permission it needs is Accessibility, to move windows.</p>
+      <p>What it does is keep each window on its monitor after sleep, unlock or reconnecting displays. It cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why does my Mac take two screenshots at once?</summary>
+          <p>Shift Command 3 captures the entire screen, and with several monitors macOS saves one file per screen. Two monitors give you two files.</p>
+        </details>
+        <details>
+          <summary>How do I screenshot only one monitor on a Mac?</summary>
+          <p>Press Shift Command 5, choose Capture Entire Screen and click the monitor you want. In Terminal, screencapture -D 2 followed by a file name captures the second display, where 1 is the main one.</p>
+        </details>
+        <details>
+          <summary>How do I capture a single window on the second monitor?</summary>
+          <p>Press Shift Command 4, then the Space bar, move the camera pointer over the window and click. Hold Option while you click to leave out the window's shadow.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays take or organise screenshots?</summary>
+          <p>No. It puts windows back on their monitors after sleep, unlock or a reconnect. It does not capture the screen, and it does not ask for the Screen Recording permission.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
