@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A KVM switch and your Mac windows: why they move every time you switch (2026)</title>
+  <meta name="description" content="With many KVM switches, moving the monitors to the other computer looks to the Mac like unplugging them, so it gathers your windows on whatever screen is left. What EDID emulation changes, what to ask before buying a KVM, what to do with the one you have, and what Many Displays does when the monitors come back.">
+  <link rel="canonical" href="https://manydisplays.com/kvm-switch-mac-windows-move.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A KVM switch and your Mac windows: why they move every time you switch">
+  <meta property="og:description" content="To the Mac, switching many KVMs is the same as unplugging the monitors. What EDID emulation changes and what to do with the KVM you have.">
+  <meta property="og:url" content="https://manydisplays.com/kvm-switch-mac-windows-move.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do my Mac windows move when I switch the KVM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With a KVM that does not emulate the monitor, switching to the other computer drops the link to the Mac. macOS sees the monitor as unplugged and moves its windows to a display that is left."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is EDID emulation on a KVM switch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "EDID is the information a monitor sends to describe itself. A KVM with emulation stores it and keeps sending it to every connected computer, so the computer that is not on screen still believes the monitor is there."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do all KVM switches with DisplayPort have EDID emulation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. KVMGalore's staff wrote in 2021 that KVMs with DisplayPort in and out do not support it, and Level1Techs says its DisplayPort 1.4 model does not support monitor emulation. Check the exact model before you buy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays work with a KVM switch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It should help when the Mac sees the monitors disconnect and come back, because that is what it reacts to. I have not tested it with a KVM. If the KVM has EDID emulation, the monitors never leave and there is nothing to restore."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>A KVM switch and your Mac windows: why they move every time you switch</h1>
+      <p class="updated">23 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You share two monitors between a Mac and another computer. You press the button, work on the other one for an hour, press it again, and every Mac window is piled up on one screen. You did not unplug anything, but with many KVM switches the Mac thinks you did. This page covers why, the one feature that avoids it, what to do with the KVM you already have, and what my app does when the monitors return.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why switching looks like unplugging</a></li>
+          <li><a href="#edid">What EDID emulation changes</a></li>
+          <li><a href="#buy">Before you buy a KVM</a></li>
+          <li><a href="#have">With the KVM you have</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why switching looks like unplugging</h2>
+      <p>A monitor tells the computer what it is over the same cable that carries the picture. When the KVM moves the monitor to the other computer, that conversation can stop. StarTech, which makes KVMs, <a href="https://startech.com/en-ch/faq/windows-resize-kvm-switch">explains it in its FAQ</a>: the communication "can be disrupted when the focus of a KVM switch is switched between computers," and windows "may resize and/or move to a single display."</p>
+      <p>Level1Techs is just as direct about <a href="https://www.store.level1techs.com/products/p/14-kvm-switch-dual-monitor-2computer-z5erd-n6mbj">its own dual monitor DisplayPort KVM</a>: "when switching between desktops, your monitor and KVM will re-handshake. AKA the windows will shuffle unless you have a software or hardware solution."</p>
+      <p>It can be worse than shuffled windows. In <a href="https://forum.level1techs.com/t/kvm-edid-emulation-solutions-for-macos/251631">a Level1Techs forum post</a> from June 2026, the owner of an M4 MacBook Pro with the lid closed wrote that on switching back "macOS drops to 800x600 and loses the monitor EDID entirely," while their Windows computer switched cleanly.</p>
+
+      <h2 id="edid">What EDID emulation changes</h2>
+      <p>EDID is the block of data a monitor sends to describe itself. With emulation, as the KVM maker TESmart <a href="https://www.tesmart.com/blogs/news/edid-emulation-explained-how-it-makes-kvm-multi-monitor-switching-more-stable">describes it</a>, "the KVM reads or stores the display information from the connected monitor and provides that information to the connected computers." The Mac keeps seeing a monitor while you are on the other computer, so it has no reason to move anything.</p>
+      <p>There is a side effect. The Mac also has no idea that you cannot see that screen, so a new window can open there while the other computer is using it.</p>
+
+      <h2 id="buy">Before you buy a KVM</h2>
+      <ul>
+        <li><strong>Ask about emulation for your exact model and port.</strong> In <a href="https://hc.kvmgalore.com/goto/post?id=4484">a KVMGalore thread</a> from 2021, the shop's staff said KVMs with DisplayPort in and DisplayPort out "do not support EDID emulation," while some with DisplayPort in and HDMI out do.</li>
+        <li><strong>Read the small print.</strong> The Level1Techs page above mentions an "Intelligent EDID Engine" and also says "This KVM does not support monitor emulation." The word EDID on a box is not enough.</li>
+        <li><strong>Look for reports from Mac users.</strong> Experiences differ. In that same KVMGalore thread one customer said it "works fine with Mac OS," but slowly enough to be "unacceptable if you switch monitors frequently."</li>
+      </ul>
+
+      <h2 id="have">With the KVM you have</h2>
+      <ul>
+        <li><strong>Add an EDID emulator.</strong> StarTech suggests one "connected between the computer and the DisplayPort KVM Switch." It is a small adapter, one per monitor. I have not tried one.</li>
+        <li><strong>Share only one monitor.</strong> Connect the other straight to the Mac. It never disconnects, so its windows stay put.</li>
+        <li><strong>Switch the keyboard and mouse only.</strong> If your monitors have several inputs, connect both computers to them and change the input on the monitor. Some monitors stay connected to the Mac while they show another input and some do not, so try yours first.</li>
+      </ul>
+      <p>If the monitors come back swapped, not just the windows, see <a href="identical-monitors-swap-after-sleep.html">why identical monitors swap places</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays treats a KVM like any other disconnect. When the monitors go away it stops saving, so the pile of windows is not recorded as your layout. When they return and have been stable for a few seconds, it puts back the arrangement, resolution and main display if macOS changed them, then every window on its monitor, with its position and size.</p>
+      <p>Where it does not help: I have not tested it with a KVM switch, so use the trial to check it with yours. It cannot stop the disconnect or bring back a monitor that macOS does not detect. If your KVM has EDID emulation, the monitors never leave and you do not need the app for this. It cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why do my Mac windows move when I switch the KVM?</summary>
+          <p>With a KVM that does not emulate the monitor, switching to the other computer drops the link to the Mac. macOS sees the monitor as unplugged and moves its windows to a display that is left.</p>
+        </details>
+        <details>
+          <summary>What is EDID emulation on a KVM switch?</summary>
+          <p>EDID is the information a monitor sends to describe itself. A KVM with emulation stores it and keeps sending it to every connected computer, so the computer that is not on screen still believes the monitor is there.</p>
+        </details>
+        <details>
+          <summary>Do all KVM switches with DisplayPort have EDID emulation?</summary>
+          <p>No. KVMGalore's staff wrote in 2021 that KVMs with DisplayPort in and out do not support it, and Level1Techs says its DisplayPort 1.4 model does not support monitor emulation. Check the exact model before you buy.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays work with a KVM switch?</summary>
+          <p>It should help when the Mac sees the monitors disconnect and come back, because that is what it reacts to. I have not tested it with a KVM. If the KVM has EDID emulation, the monitors never leave and there is nothing to restore.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
