@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back at your desk after a projector: why your Mac windows are in the wrong place (2026)</title>
+  <meta name="description" content="You unplug from your monitors, present in a meeting room, and come back to every window on the laptop screen. What the projector changes and what it does not, how to mirror or extend for a talk, what to check when you plug in again, and what Many Displays does in each step.">
+  <link rel="canonical" href="https://manydisplays.com/mac-windows-after-projector-presentation.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Back at your desk after a projector: why your Mac windows are in the wrong place">
+  <meta property="og:description" content="What a projector changes on your Mac, how to mirror or extend for a talk, and how to get your desk back afterwards.">
+  <meta property="og:url" content="https://manydisplays.com/mac-windows-after-projector-presentation.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are my windows on the laptop screen after a presentation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They moved when you unplugged your desk monitors, before you reached the projector. macOS puts them on the screen that is left and does not move them back when the monitors return."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I mirror or extend for a projector?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Mirror if the audience should see what you see. Extend if you want notes on the laptop and slides on the projector. Keynote's presenter display needs mirroring turned off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a quick way to turn mirroring on and off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Apple lists Command and Brightness Down for it when the Mac is connected to more than one display."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays mix the projector with my desk layout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It keeps one layout per combination of displays, so the projector and your desk monitors are saved separately. I have not tested it with projectors or wireless presentation systems."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Back at your desk after a projector: why your Mac windows are in the wrong place</h1>
+      <p class="updated">25 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You unplug the laptop, present in a meeting room for half an hour, and plug back in at your desk. The monitors come on and every window is piled on the laptop screen. The projector gets the blame, but most of the damage was done when you pulled the cable at your desk. This page goes through the trip step by step: what moves, how to set up the projector, and what to check when you are back.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">What happens on the way there and back</a></li>
+          <li><a href="#room">In the room: mirror or extend</a></li>
+          <li><a href="#back">Back at the desk</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">What happens on the way there and back</h2>
+      <ol>
+        <li><strong>You unplug at the desk.</strong> Your monitors disappear and macOS moves their windows to the built-in screen, the only one left.</li>
+        <li><strong>You plug in the projector.</strong> To the Mac it is one more external display. Any window you drag or resize for the talk now has a new place.</li>
+        <li><strong>You plug in at the desk again.</strong> macOS can recognise the monitors and their arrangement, but it does not send the windows back to them. They stay on the laptop until you move them.</li>
+      </ol>
+      <p>So the same thing happens if you only carry the laptop to the sofa. The projector adds one more display setup in the middle, and sometimes mirroring.</p>
+
+      <h2 id="room">In the room: mirror or extend</h2>
+      <p>Apple's guide to <a href="https://support.apple.com/guide/mac-help/mchlb5f905a1/mac">extending or mirroring your desktop</a> has the setting: in System Settings, Displays, click the name of the display, open the Use as pop-up menu and choose an option.</p>
+      <ul>
+        <li><strong>Mirror</strong> shows your entire desktop on the projector. It is the simple choice for a demo.</li>
+        <li><strong>Extend</strong> makes the projector a second screen, so your notes can stay on the laptop. Keynote needs this. <a href="https://support.apple.com/guide/keynote/present-on-a-separate-display-tana4da2681/mac">Its guide</a> says: "To prevent viewers from seeing the presenter display on the connected displays, turn mirroring off." If the slides and the notes are on the wrong screens, it says to press X to swap them.</li>
+      </ul>
+      <p>The Mac may ask you first. MIT Sloan's <a href="https://mitsloanedtech.mit.edu/support/how-to-connect-your-mac-laptop-to-a-display-or-projector/">instructions for its classrooms</a> say macOS 15.2 changed how this works, and that a Screen Mirroring window can offer to mirror the entire screen, mirror one window or app, or use the display as an extended one. They add that not seeing it is "normal if you've connected in this classroom before."</p>
+      <p>To switch quickly, press Command and Brightness Down. Apple's <a href="https://support.apple.com/en-us/102650">shortcut list</a> says it turns video mirroring on or off when more than one display is connected.</p>
+
+      <h2 id="back">Back at the desk</h2>
+      <ul>
+        <li><strong>Check for mirroring first.</strong> If two screens show the same picture, turn it off before you move any window. See <a href="mac-mirroring-turns-on-after-wake.html">mirroring that turns on by itself</a>.</li>
+        <li><strong>Then check the arrangement.</strong> In Displays, click Arrange and make sure left is left and the main display is the right one.</li>
+        <li><strong>Move the windows last.</strong> There are shortcuts for it, listed in <a href="move-window-to-other-monitor-keyboard-mac.html">moving a window to the other monitor with the keyboard</a>.</li>
+        <li><strong>If a monitor does not appear,</strong> hold Option in Displays settings to make the Detect Displays button show up, then click it. That is <a href="https://support.apple.com/guide/mac-help/mchl7c7ebe08/mac">Apple's own advice</a>.</li>
+      </ul>
+      <p>If you make this trip every day, between two desks rather than to a projector, see <a href="macbook-dock-home-office-monitor-layouts.html">a MacBook with different monitors at home and at the office</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It keeps one layout per combination of displays. Your desk is one combination and the laptop with the projector is another, so what you do in the meeting room is not saved over your desk.</p>
+      <ul>
+        <li><strong>You unplug.</strong> Saving freezes, so the pile on the laptop screen is not recorded. On the MacBook alone the app is idle and does not move windows.</li>
+        <li><strong>You connect a projector it has not seen.</strong> It leaves the windows alone and remembers that setup from then on.</li>
+        <li><strong>You are back at the desk.</strong> Once the displays have been stable for a few seconds, it puts back the arrangement and display settings if macOS changed them, then each window on its monitor.</li>
+      </ul>
+      <p>There is one case to watch. If you once used a projector as an extended display, and the Mac mirrors to it the next time you connect, the app takes that for a macOS mistake and turns mirroring off. If you alternate in the same room, turn off Restore Display Setup After Wake in the menu before the talk.</p>
+      <p>Where it does not help: it does not choose mirror or extend for you, and it does nothing for Keynote's screens. It does not reopen windows you closed for the talk, and it cannot move windows between Spaces since macOS 14.5. I have not tested it with projectors or wireless presentation systems. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why are my windows on the laptop screen after a presentation?</summary>
+          <p>They moved when you unplugged your desk monitors, before you reached the projector. macOS puts them on the screen that is left and does not move them back when the monitors return.</p>
+        </details>
+        <details>
+          <summary>Should I mirror or extend for a projector?</summary>
+          <p>Mirror if the audience should see what you see. Extend if you want notes on the laptop and slides on the projector. Keynote's presenter display needs mirroring turned off.</p>
+        </details>
+        <details>
+          <summary>Is there a quick way to turn mirroring on and off?</summary>
+          <p>Yes. Apple lists Command and Brightness Down for it when the Mac is connected to more than one display.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays mix the projector with my desk layout?</summary>
+          <p>No. It keeps one layout per combination of displays, so the projector and your desk monitors are saved separately. I have not tested it with projectors or wireless presentation systems.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
