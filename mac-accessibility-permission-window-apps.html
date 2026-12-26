@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why window apps ask for the Accessibility permission, and where it went in macOS 27.3 (2026)</title>
+  <meta name="description" content="Any Mac app that moves other apps' windows needs one permission. What it lets an app do, where to find it before and after macOS 27.3, how to remove it, why it sometimes has to be granted again, and what Many Displays uses it for.">
+  <link rel="canonical" href="https://manydisplays.com/mac-accessibility-permission-window-apps.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why window apps ask for the Accessibility permission, and where it went in macOS 27.3">
+  <meta property="og:description" content="What the permission lets an app do, where it is before and after macOS 27.3, and why it sometimes has to be granted again.">
+  <meta property="og:url" content="https://manydisplays.com/mac-accessibility-permission-window-apps.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does a window app need the Accessibility permission?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is how macOS lets one app move and resize the windows of another. Without it, a window manager can see where windows are but cannot put them anywhere."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is the Accessibility permission in macOS 27.3?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most apps it is now System Settings, Privacy & Security, System & App Protection Override. The Accessibility list still exists, but it is for assistive tools such as screen readers and voice control."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to grant it again after updating to macOS 27.3?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple says all permissions granted before stay in effect. If an app stopped working, check that it is in the System & App Protection Override list."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does Many Displays use the permission for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To move and resize windows back to where they were, and to notice when you move one. It has no analytics, and the only network connection is the update check."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Why window apps ask for the Accessibility permission, and where it went in macOS 27.3</h1>
+      <p class="updated">26 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27.3</p>
+
+      <p class="lead">You install an app to tidy your windows and the first thing it wants is control of your Mac. That is a fair thing to be wary of. I make one of these apps, so here is what the permission allows, how to grant it or take it back, and what changed in macOS 27.3, released on 14 December 2026, where it has a new name, a new place and a much louder warning.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#what">What it lets an app do</a></li>
+          <li><a href="#before">Up to macOS 26</a></li>
+          <li><a href="#new">In macOS 27.3</a></li>
+          <li><a href="#again">Why you may have to grant it again</a></li>
+          <li><a href="#decide">Deciding whether to trust an app</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What it lets an app do</h2>
+      <p>macOS does not let one app move another app's windows. The exception is the set of tools made for assistive software, such as screen readers, and window managers use the same ones. There is no smaller permission that only covers moving windows.</p>
+      <p>So the permission is broader than the job. Apple's page on <a href="https://support.apple.com/en-us/149699">System &amp; App Protection Override</a> says that an app allowed to bypass system protections "can fully control your Mac and apps", and can "see every window and app, including ones in the background, and capture every keystroke." That describes what the permission makes possible, not what each app does with it.</p>
+
+      <h2 id="before">Up to macOS 26</h2>
+      <p>Go to System Settings, Privacy &amp; Security, Accessibility. Each app has a switch. Turn it off and the app loses the access. To remove the app from the list, select it and click the minus button.</p>
+
+      <h2 id="new">In macOS 27.3</h2>
+      <p>Apple <a href="https://developer.apple.com/news/?id=oqng0zjk">split the old setting in two</a>. Just before 27.3 it was called Device Control and Data Access. Accessibility is now for assistive tools. Everything else, window managers included, goes under <strong>System &amp; App Protection Override</strong>, also in Privacy &amp; Security. If you follow older instructions, you will be looking in the wrong list.</p>
+      <ul>
+        <li><strong>Apps you had already allowed.</strong> Apple says: "All app permissions previously granted by users will remain in effect."</li>
+        <li><strong>New apps.</strong> Click the add button (+) in that list and pick the app. macOS then offers two routes. Choose Apps limits it to the apps you select, each set to ask first or not. Bypass System Protections gives it everything, after you confirm a list of warnings and enter your password. <a href="https://en.wadadigitallab.com/blog/mac-system-app-hogo-uwagaki">One write-up</a> of the final version shows that button as Override System Protections.</li>
+        <li><strong>You may not see a prompt.</strong> On Apple's forum, <a href="https://developer.apple.com/forums/thread/860570">developers testing 27.3 before its release</a> reported that the usual alert did not appear when their app asked. If nothing happens, add the app by hand.</li>
+      </ul>
+      <p>To take the access back, select the app in the list and click the remove button (−).</p>
+
+      <h2 id="again">Why you may have to grant it again</h2>
+      <p>macOS has to decide whether an updated app is still the same app. Apple explains how in a <a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements">technical note</a>, using the microphone as the example: it stores a rule based on who signed the app, and checks each new version against it. A normal update from the same developer passes. An app with no signature, or one built on your own Mac without a developer certificate, does not, so macOS asks again.</p>
+      <p>Sometimes the switch is on and the app still cannot move anything. Up to macOS 26, try this order:</p>
+      <ol>
+        <li>Quit the app, remove it from the list with the minus button, open it and grant the access again.</li>
+        <li>If that fails, reset the app's entry in Terminal. <a href="https://github.com/rxhanson/Rectangle">Rectangle's README</a> gives this one for Rectangle:</li>
+      </ol>
+<pre><code>tccutil reset All com.knollsoft.Rectangle</code></pre>
+      <p>The last part is the app's bundle identifier, so change it for another app. Do not leave it out: without it, the command resets the decision for every app.</p>
+
+      <h2 id="decide">Deciding whether to trust an app</h2>
+      <ul>
+        <li>Is it clear why it needs the access? Moving windows does. A wallpaper app probably does not.</li>
+        <li>Who makes it, and can you read the source or a privacy policy?</li>
+        <li>Do you need it at all? macOS can tile windows and move them between displays from the Window menu, with no permission. See <a href="move-window-to-other-monitor-keyboard-mac.html">moving a window to the other monitor with the keyboard</a>.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>Many Displays needs this permission. It uses it to move and resize windows back to their monitor after sleep, unlock or a reconnect, and to notice when a window moves. It also notices that you clicked or used a shortcut, so that it does not undo something you just did. It does not store what you type.</p>
+      <p>It does save window titles, in a file on your Mac, to match windows after an app restarts. There are no analytics, the only network connection is the update check, and the <a href="https://github.com/manydisplays/manydisplays">source is on GitHub</a>. Without the permission it still saves positions but cannot move anything, and the menu says "Accessibility permission needed".</p>
+      <p><strong>On macOS 27.3</strong>, the welcome window in version 1.1.8 still points to the Accessibility list. Look in System &amp; App Protection Override instead, and add Many Displays with the + button if it is not there. I have not tested it with the limited Choose Apps route. At best, it could only move the windows of the apps you choose.</p>
+      <p>The permission does not solve everything: no app can move windows between Spaces since macOS 14.5 without turning off System Integrity Protection. Many Displays is $19 one-time, needs macOS 13 or later, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why does a window app need the Accessibility permission?</summary>
+          <p>It is how macOS lets one app move and resize the windows of another. Without it, a window manager can see where windows are but cannot put them anywhere.</p>
+        </details>
+        <details>
+          <summary>Where is the Accessibility permission in macOS 27.3?</summary>
+          <p>For most apps it is now System Settings, Privacy &amp; Security, System &amp; App Protection Override. The Accessibility list still exists, but it is for assistive tools such as screen readers and voice control.</p>
+        </details>
+        <details>
+          <summary>Do I have to grant it again after updating to macOS 27.3?</summary>
+          <p>Apple says all permissions granted before stay in effect. If an app stopped working, check that it is in the System &amp; App Protection Override list.</p>
+        </details>
+        <details>
+          <summary>What does Many Displays use the permission for?</summary>
+          <p>To move and resize windows back to where they were, and to notice when you move one. It has no analytics, and the only network connection is the update check.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
