@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac desktop icons move after sleep or when you plug in a monitor (2026)</title>
+  <meta name="description" content="You wake the Mac and the desktop icons are in another corner or on top of each other. What people have found that causes it, the Finder settings to try first, two apps that save icon positions, and why Many Displays cannot help with this one.">
+  <link rel="canonical" href="https://manydisplays.com/mac-desktop-icons-move-after-sleep.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac desktop icons move after sleep or when you plug in a monitor">
+  <meta property="og:description" content="Why Mac desktop icons end up in the wrong place, the Finder settings to try first, and the apps that save icon positions.">
+  <meta property="og:url" content="https://manydisplays.com/mac-desktop-icons-move-after-sleep.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do my Mac desktop icons move after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple does not document a cause. Users with two 4K monitors suspect that the screens come back at a lower resolution for a moment, so the icons no longer fit where they were and Finder moves them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop the icons from rearranging?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set Sort By to None if you place icons by hand, then try a wider grid spacing in Show View Options. If you do not care about exact places, choose a Sort By order or use Stacks, so there is no hand-made layout to lose."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can an app put desktop icons back?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Desktop Icon Manager and mDESK both save and restore icon positions. I have not tested either."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays restore desktop icons?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It moves windows, not icons."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac desktop icons move after sleep or when you plug in a monitor</h1>
+      <p class="updated">27 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You keep the drives in one corner and the current project in another. The Mac sleeps, or you plug in a monitor, and the icons are scattered or piled together. It is the same annoyance as windows that move, but a different problem: icons belong to Finder, and window apps, mine included, do not touch them. This page covers what is known about the cause, what to change in Finder, and which apps do save icon positions.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why they move</a></li>
+          <li><a href="#finder">Finder settings to try first</a></li>
+          <li><a href="#order">Let macOS keep the order</a></li>
+          <li><a href="#apps">Apps that save icon positions</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why they move</h2>
+      <p>Apple's guide explains how to arrange desktop items and says nothing about sleep or several monitors, so what follows comes from users.</p>
+      <p>The clearest reports are in <a href="https://forums.macrumors.com/threads/icons-move-around-on-desktop.2351201/">a MacRumors thread</a> that starts in 2022 with Ventura and still had new posts in September 2025, on Sequoia. The first person has two 4K monitors and 13 icons, most of them drives and network shares. Their guess: when the Mac wakes, the monitors "revert to a lower resolution and then switch back to 4K, which is what is moving the icons around." They add that they cannot say for sure. Another person there sees icons and windows move together after sleep.</p>
+      <p>It fits what happens to windows. While a monitor is missing or at a lower resolution, there is less room, and things get pushed to where they fit. If your monitor also stays at the wrong resolution, start with <a href="mac-resolution-rotation-reset-after-sleep.html">resolution and rotation resetting after sleep</a>.</p>
+
+      <h2 id="finder">Finder settings to try first</h2>
+      <p>Click an empty part of the desktop first, so the View menu applies to it.</p>
+      <ol>
+        <li><strong>View, Sort By, None.</strong> Apple's <a href="https://support.apple.com/guide/mac-help/mh35951/mac">page on organizing the desktop</a> says: "If you want to control the placement of your files on the desktop, keep Sort By set to None." With any other option, Finder places the icons itself. Snap to Grid is in the same menu, and one person in the thread says icons only stayed put with it off.</li>
+        <li><strong>View, Show View Options, Grid spacing.</strong> Two people in the thread say that moving this slider helped, one by setting a wider spacing and the other by moving it to the maximum and back.</li>
+        <li><strong>View, Clean Up.</strong> This lines the icons up again after the fact. Apple <a href="https://support.apple.com/guide/mac-help/mchlp2209/mac">says</a> it only appears when Sort By is None and Stacks are off.</li>
+      </ol>
+      <p>These are other people's results, not a documented fix. Change one at a time, then let the Mac sleep and see.</p>
+
+      <h2 id="order">Let macOS keep the order</h2>
+      <p>The layout that never breaks is the one you did not make by hand. If you can live with an automatic order, there is nothing to restore:</p>
+      <ul>
+        <li><strong>Sort By</strong> name, kind or date keeps the icons aligned and sorted all the time.</li>
+        <li><strong>Stacks</strong> groups files by kind, date or tag. Click the desktop and choose View, Use Stacks, or press Control Command 0.</li>
+        <li><strong>Fewer icons.</strong> In Finder, Settings, General, you can stop showing disks and servers on the desktop. They stay in the Finder sidebar.</li>
+      </ul>
+
+      <h2 id="apps">Apps that save icon positions</h2>
+      <p>I have not tested either of these.</p>
+      <ul>
+        <li><strong><a href="https://desktop-icon-manager.macupdate.com/">Desktop Icon Manager</a></strong> saves and restores where icons are. MacUpdate lists version 4.6, from May 2026, for macOS 10.13 or later. Someone in the MacRumors thread calls it "Obscure App, but super effective!"</li>
+        <li><strong><a href="https://github.com/starbudweiser/mDESK">mDESK</a></strong> is free and open source, and needs macOS 14 or later. Its README says it keeps several arrangements, "picked automatically from the connected displays", and that restoring after wake or a display change is off until you turn it on. It needs permission to control Finder.</li>
+      </ul>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays puts back windows: which monitor, which position and which size. It does not read or move desktop icons, and I would not buy it for that.</p>
+      <p>If your windows move as well, that part it does fix. After sleep, unlock or a reconnect it waits until the displays are stable, puts back the resolution, arrangement and main display if macOS changed them, and then every window. The icons may still be out of place after that. It cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission (<a href="mac-accessibility-permission-window-apps.html">in a different list since macOS 27.3</a>), and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why do my Mac desktop icons move after sleep?</summary>
+          <p>Apple does not document a cause. Users with two 4K monitors suspect that the screens come back at a lower resolution for a moment, so the icons no longer fit where they were and Finder moves them.</p>
+        </details>
+        <details>
+          <summary>How do I stop the icons from rearranging?</summary>
+          <p>Set Sort By to None if you place icons by hand, then try a wider grid spacing in Show View Options. If you do not care about exact places, choose a Sort By order or use Stacks, so there is no hand-made layout to lose.</p>
+        </details>
+        <details>
+          <summary>Can an app put desktop icons back?</summary>
+          <p>Yes. Desktop Icon Manager and mDESK both save and restore icon positions. I have not tested either.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays restore desktop icons?</summary>
+          <p>No. It moves windows, not icons.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
