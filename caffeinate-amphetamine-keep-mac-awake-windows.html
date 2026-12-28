@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keeping your Mac awake so windows do not move: caffeinate and Amphetamine (2026)</title>
+  <meta name="description" content="If the monitors never sleep, macOS has no reason to move your windows. How to do it with caffeinate or Amphetamine, which option matters, what neither can prevent, and how that compares with letting the monitors sleep and restoring the windows after.">
+  <link rel="canonical" href="https://manydisplays.com/caffeinate-amphetamine-keep-mac-awake-windows.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keeping your Mac awake so windows do not move: caffeinate and Amphetamine">
+  <meta property="og:description" content="Which caffeinate option matters, what Amphetamine adds, and what neither can prevent.">
+  <meta property="og:url" content="https://manydisplays.com/caffeinate-amphetamine-keep-mac-awake-windows.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does caffeinate stop my windows from moving?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only with the -d option, which keeps the display on, and only while the command is running. Plain caffeinate keeps the Mac awake but lets the monitors sleep, and that is when windows move."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does caffeinate work with the MacBook lid closed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Do not count on it. Apple's documentation for the setting that caffeinate -d uses says the display may still sleep when you close the lid or when the machine sleeps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Amphetamine free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Its App Store page says it is 100% free. The latest version listed there is 5.3.2, from November 2023."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Many Displays if I keep the Mac awake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not if your monitors stay connected all day and leaving them on does not bother you. It helps when they sleep, when you close the lid or when you unplug a dock."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Keeping your Mac awake so windows do not move: caffeinate and Amphetamine</h1>
+      <p class="updated">28 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">Windows usually move because a monitor went to sleep, dropped its connection, and macOS put its windows somewhere else. So one fix is simple: do not let the monitors sleep. You can do that with a command that comes with every Mac, or with a free app. It works for some desks. This page covers which option matters, what still gets through, and what it costs.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#which">The Mac awake or the display awake</a></li>
+          <li><a href="#caffeinate">caffeinate</a></li>
+          <li><a href="#amphetamine">Amphetamine</a></li>
+          <li><a href="#settings">The setting that needs no tool</a></li>
+          <li><a href="#limits">What still moves your windows</a></li>
+          <li><a href="#cost">What it costs</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="which">The Mac awake or the display awake</h2>
+      <p>These are two different things, and mixing them up is why people say it did not work. A Mac can stay awake while its monitors sleep. That is enough for a long download, but not for your windows, because the monitor still disconnects. For windows, you need the display to stay on.</p>
+
+      <h2 id="caffeinate">caffeinate</h2>
+      <p>It is already on your Mac. In Terminal:</p>
+<pre><code>caffeinate -d</code></pre>
+      <p>Its manual describes <code>-d</code> as the option "to prevent the display from sleeping". It works until you press Control C or close the Terminal window. To stop it by itself after two hours, give it a time in seconds:</p>
+<pre><code>caffeinate -d -t 7200</code></pre>
+      <p>Without <code>-d</code>, <code>caffeinate</code> only prevents idle sleep of the Mac, and the monitors can still turn off. The same goes for <code>-i</code>. The <code>-s</code> option also keeps the Mac awake, and only on AC power.</p>
+      <p>To see what is keeping your Mac or display awake right now:</p>
+<pre><code>pmset -g assertions</code></pre>
+      <p>On my Mac, with macOS 26.6.2, <code>caffeinate -d</code> shows up there as PreventUserIdleDisplaySleep. If you do not see that line, the display is free to sleep.</p>
+
+      <h2 id="amphetamine">Amphetamine</h2>
+      <p><a href="https://apps.apple.com/us/app/amphetamine/id937984704">Amphetamine</a> does the same from the menu bar and is free. I have not tested it. Two things on its App Store page matter here:</p>
+      <ul>
+        <li><strong>Display sleep is a choice.</strong> During a session you can allow or prevent it. For windows, prevent it.</li>
+        <li><strong>Triggers.</strong> It can start a session by itself "while an external display is connected", so you do not have to remember.</li>
+      </ul>
+      <p>The latest version listed is 5.3.2, from November 2023.</p>
+
+      <h2 id="settings">The setting that needs no tool</h2>
+      <p>If you want this every day, you may not need either. In System Settings, Lock Screen, set "Turn display off on power adapter when inactive" to Never. On a desktop Mac the name is shorter. Use a screen saver and require a password when it starts, so the Mac still locks while you are away. There is more in <a href="mac-loses-window-positions-when-locked.html">why your Mac loses window positions when you lock it</a>.</p>
+
+      <h2 id="limits">What still moves your windows</h2>
+      <p>These tools stop sleep caused by inactivity, and nothing else. Apple's developer documentation, in the system header that defines this setting, says the display "may still sleep for other reasons, like a user closing a portable's lid or the machine sleeping."</p>
+      <ul>
+        <li>Closing the lid, or choosing Sleep in the Apple menu.</li>
+        <li>Unplugging a dock or a cable, or switching a KVM.</li>
+        <li>Turning the monitor off with its button, or its own power saving, on models that drop the connection.</li>
+      </ul>
+      <p>If windows still move and you want to know whether the display slept, this lists each time it went off:</p>
+<pre><code>pmset -g log | grep "Display is turned"</code></pre>
+
+      <h2 id="cost">What it costs</h2>
+      <p>The monitors stay on while nobody is looking at them. Apple's <a href="https://support.apple.com/guide/mac-help/mchle41a6ccd/mac">sleep settings page</a> warns that preventing sleep "may increase power consumption", and <a href="https://www.energystar.gov/products/monitors">ENERGY STAR</a> gives the opposite advice: "Activate the sleep settings on your monitor." If you leave for lunch, it is a small price. Overnight, I would let them sleep.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It takes the other route. It does not keep anything awake. The monitors sleep, macOS moves the windows, and when you come back the app puts them where they were.</p>
+      <p>It saves positions as you work and stops saving when the Mac locks, sleeps or loses a display, so the mess is not recorded. Once the displays have been stable for a few seconds, it puts back the arrangement if macOS changed it, then every window. That also covers closing the lid and unplugging a dock, once the monitors are connected again.</p>
+      <p>Where it does not help: you will see the windows being put back, which does not happen if the monitors never slept. It cannot move windows between Spaces since macOS 14.5. And if keeping the display on is enough for you, that is free and you do not need my app. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission (<a href="mac-accessibility-permission-window-apps.html">in a different list since macOS 27.3</a>), and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does caffeinate stop my windows from moving?</summary>
+          <p>Only with the -d option, which keeps the display on, and only while the command is running. Plain caffeinate keeps the Mac awake but lets the monitors sleep, and that is when windows move.</p>
+        </details>
+        <details>
+          <summary>Does caffeinate work with the MacBook lid closed?</summary>
+          <p>Do not count on it. Apple's documentation for the setting that caffeinate -d uses says the display may still sleep when you close the lid or when the machine sleeps.</p>
+        </details>
+        <details>
+          <summary>Is Amphetamine free?</summary>
+          <p>Yes. Its App Store page says it is 100% free. The latest version listed there is 5.3.2, from November 2023.</p>
+        </details>
+        <details>
+          <summary>Do I need Many Displays if I keep the Mac awake?</summary>
+          <p>Not if your monitors stay connected all day and leaving them on does not bother you. It helps when they sleep, when you close the lid or when you unplug a dock.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
