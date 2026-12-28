@@ -275,7 +275,7 @@
           <ul>
             <li>macOS 13 Ventura or later</li>
             <li>Apple Silicon or Intel (universal build)</li>
-            <li><strong>Accessibility</strong> permission, granted in System Settings → Privacy &amp; Security → Accessibility. Without it, positions are still saved but windows cannot be moved.</li>
+            <li><strong>Accessibility</strong> permission, granted in System Settings → Privacy &amp; Security → Accessibility. On macOS 27.3 or later it is under <strong>System &amp; App Protection Override</strong> instead (<a href="mac-accessibility-permission-window-apps.html">what changed</a>). Without it, positions are still saved but windows cannot be moved.</li>
           </ul>
         </div>
         <div>
@@ -325,7 +325,7 @@
           </details>
           <details>
             <summary>Why does it need the Accessibility permission?</summary>
-            <p>macOS only lets an app move another app's windows through Accessibility. It is the same permission Rectangle, Magnet, Moom and every window tool ask for. Many Displays uses it only to move and resize windows: it never reads what is inside them, never sees your keystrokes, and makes no network connections. The code that does it is on GitHub.</p>
+            <p>macOS only lets an app move another app's windows through Accessibility. It is the same permission Rectangle, Magnet, Moom and every window tool ask for. Since macOS 27.3 it is called System &amp; App Protection Override for apps like these. Many Displays uses it to move and resize windows, and to notice when you click or use a shortcut so it does not undo what you just did. It ignores normal typing and never records which keys you press. It never reads what is inside your windows, and makes no network connections. The code that does it is on GitHub.</p>
           </details>
           <details>
             <summary>I use a dock (CalDigit, Dell, Anker…) and close the lid. Does it handle that?</summary>
