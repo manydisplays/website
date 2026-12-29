@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One ultrawide as two monitors on a Mac: Picture by Picture and what to expect (2026)</title>
+  <meta name="description" content="With Picture by Picture and two cables, a Mac sees one ultrawide as two displays. What you gain, what you lose, why the two halves can swap after sleep, the simpler option of tiling windows, and where Many Displays fits.">
+  <link rel="canonical" href="https://manydisplays.com/ultrawide-picture-by-picture-two-displays-mac.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One ultrawide as two monitors on a Mac: Picture by Picture and what to expect">
+  <meta property="og:description" content="What you gain and lose with Picture by Picture on a Mac, and why the two halves can swap after sleep.">
+  <meta property="og:url" content="https://manydisplays.com/ultrawide-picture-by-picture-two-displays-mac.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a Mac use one ultrawide as two monitors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, if the monitor has Picture by Picture and you connect two cables from the Mac, one for each half. The Mac treats each input as its own display."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do the two halves swap after sleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both inputs belong to the same monitor and can report the same identity. After sleep they reconnect in no fixed order, so the system can take one for the other. It is the same problem as two identical monitors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Picture by Picture to split an ultrawide?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. If you only want windows side by side, keep one cable and tile them. Picture by Picture is worth it when you need two real displays, for example to have a full-screen app on one half."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays work with Picture by Picture?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I have not tested it. It should see the halves as two displays, like any other pair, and it can only tell them apart if something about them differs, such as the port on the Mac."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>One ultrawide as two monitors on a Mac: Picture by Picture and what to expect</h1>
+      <p class="updated">29 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">A 49 inch ultrawide is about as wide as two 27 inch monitors, but the Mac sees one very wide screen. Full-screen apps fill all of it, and sharing your screen shares all of it. Picture by Picture, or PBP, makes the monitor show two inputs side by side, so one Mac with two cables gets two displays. It works, with some costs. I have not tested it myself, so this page rests on manuals and on what owners report.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#simple">First, the option with one cable</a></li>
+          <li><a href="#how">Setting up Picture by Picture</a></li>
+          <li><a href="#lose">What you lose</a></li>
+          <li><a href="#swap">When the halves swap after sleep</a></li>
+          <li><a href="#off">Turning it off again</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="simple">First, the option with one cable</h2>
+      <p>If you only want windows side by side, you do not need PBP. Since macOS 15, you can hold the pointer over the green button of a window and choose a layout under <a href="https://support.apple.com/guide/mac-help/mchlef287e5d/mac">Move &amp; Resize</a>, such as halves or quarters. You keep the full resolution, the refresh rate and one cable.</p>
+      <p>PBP makes sense when you need two real displays: a full-screen app on one half, a separate set of Spaces on each, or sharing just one half in a call.</p>
+
+      <h2 id="how">Setting up Picture by Picture</h2>
+      <ol>
+        <li><strong>Check how many displays your Mac supports.</strong> Each half counts as one. Apple lists the number for each model, for example for the <a href="https://support.apple.com/en-us/122212">MacBook Air</a> and the <a href="https://support.apple.com/en-us/101571">MacBook Pro</a>. If yours supports one external display, PBP will not get you a second.</li>
+        <li><strong>Connect two cables</strong> from the Mac to two inputs of the monitor. A hub works only if the Mac can drive two displays through it.</li>
+        <li><strong>Turn PBP on in the monitor's own menu</strong> and choose the source of each half. There is nothing to turn on in macOS.</li>
+        <li><strong>Arrange them.</strong> In System Settings, Displays, Arrange, put the two halves next to each other in the right order.</li>
+      </ol>
+      <p>On a 5120 by 1440 monitor each half should be 2560 by 1440. In a <a href="https://www.dell.com/community/en/conversations/monitors/u4919dw-pbp-mode-resolution/647f8fe2f4ccf8a8de105bf3">Dell forum thread</a> about the U4919DW, the accepted answer says that in PBP "it presents itself as a 2560x1440 display to each source." A later reply there says that resolution never showed up for them, so check it before you count on it.</p>
+
+      <h2 id="lose">What you lose</h2>
+      <p>This depends on the model, so look for the PBP notes in your manual. As an example, Samsung's manual for the Odyssey G9 (C49G9) says the Refresh Rate, Adaptive-Sync, Black Equalizer and Response Time menus are not available while PBP is on.</p>
+      <p>You also use two ports on the Mac, or two outputs of a dock, for one monitor. And the seam in the middle becomes a border between displays: a window can still cross it, but with "Displays have separate Spaces" on, it only shows on one side. More in <a href="displays-have-separate-spaces-mac.html">what that setting changes</a>.</p>
+
+      <h2 id="swap">When the halves swap after sleep</h2>
+      <p>This is the part to know before you buy a monitor for it. In a <a href="https://community.samsung.com/uk/conversations/computers-it/samsung-g9-swapping-screens-in-pbp-mode-after-laptop-awakes-from/eu_8827352">Samsung community thread</a>, two people with 49 inch monitors say the left and right halves change places each time the laptop wakes. Both use Windows, so it is not a Mac fault. One quotes the answer they got from Microsoft: the monitors "don't report 2 different EDIDs", and after sleep they can be reported "in random order and not at the same time."</p>
+      <p>The EDID is how a monitor tells the computer what it is. If both halves send the same one, the computer has two identical monitors, and macOS has <a href="identical-monitors-swap-after-sleep.html">the same trouble with those</a>. Things to try:</p>
+      <ul>
+        <li><strong>Turn off deep sleep</strong> in the monitor's menu, if it has that option. That is what Microsoft suggested too. If the monitor does not drop its connection, there is nothing to swap.</li>
+        <li><strong>Use two separate ports on the Mac</strong>, not one dock, and do not move the cables around.</li>
+        <li><strong>Swap the sources in the monitor's menu</strong> when it happens. It is quicker than rearranging in macOS, and the windows go with it.</li>
+        <li><strong>displayplacer</strong> can put the arrangement back from a script. See <a href="displayplacer-fix-swapped-monitors-mac.html">fixing swapped monitors with displayplacer</a>, including when its ids stop matching.</li>
+      </ul>
+
+      <h2 id="off">Turning it off again</h2>
+      <p>If you switch PBP off to watch a film or play a game, one of the two displays disappears for the Mac, as if you had unplugged it. Its windows move to what is left, and they do not go back by themselves when you turn PBP on again.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>I have not tested Many Displays with PBP. What follows is how it treats any pair of displays.</p>
+      <p>It keeps one layout per combination of displays. Two halves are one combination and the full screen is another, so each should keep its own windows. When a combination comes back and has been stable for a few seconds, it puts back the arrangement if macOS changed it, then every window.</p>
+      <p>To tell two identical displays apart, it looks at the system identifier, then the port on the Mac (on Apple silicon), then the manufacture date, and last the position. Two halves of one monitor would have the same date, so the port is what counts. With each cable in its own port on the Mac, it has something to go by. With both behind one dock, only the position may be left, and that is what a swap changes.</p>
+      <p>It does not split a monitor in two, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission (<a href="mac-accessibility-permission-window-apps.html">in a different list since macOS 27.3</a>). The free trial lasts 14 days, with no account and no card, so you can check it with your monitor first.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Can a Mac use one ultrawide as two monitors?</summary>
+          <p>Yes, if the monitor has Picture by Picture and you connect two cables from the Mac, one for each half. The Mac treats each input as its own display.</p>
+        </details>
+        <details>
+          <summary>Why do the two halves swap after sleep?</summary>
+          <p>Both inputs belong to the same monitor and can report the same identity. After sleep they reconnect in no fixed order, so the system can take one for the other. It is the same problem as two identical monitors.</p>
+        </details>
+        <details>
+          <summary>Do I need Picture by Picture to split an ultrawide?</summary>
+          <p>No. If you only want windows side by side, keep one cable and tile them. Picture by Picture is worth it when you need two real displays, for example to have a full-screen app on one half.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays work with Picture by Picture?</summary>
+          <p>I have not tested it. It should see the halves as two displays, like any other pair, and it can only tell them apart if something about them differs, such as the port on the Mac.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
