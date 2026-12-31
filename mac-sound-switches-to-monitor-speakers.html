@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mac sound switches to the monitor's speakers after it reconnects (2026)</title>
+  <meta name="description" content="Your Mac wakes up and the sound comes from the monitor, or from nowhere. Why a monitor counts as a sound output, how to switch back, the tools that keep the output you chose, and why Many Displays does not help with this one.">
+  <link rel="canonical" href="https://manydisplays.com/mac-sound-switches-to-monitor-speakers.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mac sound switches to the monitor&#x27;s speakers after it reconnects">
+  <meta property="og:description" content="Why a monitor counts as a sound output on a Mac, how to switch back, and the tools that keep the output you chose.">
+  <meta property="og:url" content="https://manydisplays.com/mac-sound-switches-to-monitor-speakers.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does my Mac play sound through my monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A monitor connected by HDMI, DisplayPort or USB-C can also be a sound output. If the output you were using disconnects, macOS switches to another one that is available, and that can be the monitor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is there no sound at all after my Mac wakes up?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check which output is selected in System Settings, Sound. If it is a monitor with no speakers, or with its own volume at zero, you hear nothing. Select your speakers or headphones again."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I stop macOS from choosing the monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We found no setting from Apple for that. A small app such as AudioPriorityBar can switch to the device you ranked highest, and a command line tool such as switchaudio-osx can set the output from a script."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays keep my sound output?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It restores the display setup and the windows. It does not read or change the sound output."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Mac sound switches to the monitor's speakers after it reconnects</h1>
+      <p class="updated">31 December 2026 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You had sound on your speakers. The Mac slept, the monitor came back, and now the sound comes out of the monitor, or you hear nothing at all. The output changed while you were away. Switching back takes a few seconds. Keeping it from happening again takes a small tool, and it is not ours.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why the monitor is a sound output</a></li>
+          <li><a href="#back">Switch it back</a></li>
+          <li><a href="#keep">Keep the output you chose</a></li>
+          <li><a href="#missing">When the monitor's speakers disappear instead</a></li>
+          <li><a href="#volume">When the volume keys do nothing</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why the monitor is a sound output</h2>
+      <p>HDMI, DisplayPort and USB-C can carry sound as well as the picture. If your monitor accepts it, the Mac lists the monitor next to your speakers and headphones. Some monitors have no speakers, only a headphone jack, and can still be on the list. Then the Mac is playing and nobody hears it.</p>
+      <p>Apple explains one way the output changes in its <a href="https://support.apple.com/guide/audio-midi-setup/ams0c519de39/mac">Audio MIDI Setup guide</a>. The device you selected "may have been disconnected", and when this happens macOS "switches to another available device". A dock, a USB speaker or a pair of Bluetooth headphones that drops out during sleep would fit that.</p>
+      <p>It does not explain every case. In a <a href="https://forums.macrumors.com/threads/audio-output-switches-to-external-monitor-after-mac-displays-sleep.2134422/">MacRumors thread from 2018</a>, someone with speakers on the headphone jack of a closed MacBook Pro found the output set to an Acer monitor after every sleep. Nobody answered, and we found no page from Apple about it.</p>
+
+      <h2 id="back">Switch it back</h2>
+      <ol>
+        <li>Open System Settings, Sound.</li>
+        <li>Click Output and select your speakers or headphones in the list. These are <a href="https://support.apple.com/guide/mac-help/mchlp2256/mac">Apple's steps</a>.</li>
+        <li>If you still hear nothing, check the Output volume slider on the same page, and the volume on the speakers themselves.</li>
+      </ol>
+      <p>If you do this often, put Sound in the menu bar. It is in System Settings, Menu Bar on recent versions of macOS, and in Control Center on older ones. The Sound menu also lists the outputs, so you can change it from there.</p>
+      <p>Alerts can go to a different device than everything else. If only the beeps come out of the wrong place, open Audio MIDI Setup, Control-click the device you want and choose <a href="https://support.apple.com/guide/audio-midi-setup/ams59f301fda/mac">Play Alerts and Sound Effects Through This Device</a>.</p>
+
+      <h2 id="keep">Keep the output you chose</h2>
+      <p>We found no setting in macOS to say "never use this monitor for sound". These do something close. We have not tested them, so this is what their own pages say.</p>
+      <ul>
+        <li><strong><a href="https://github.com/tobi/AudioPriorityBar">AudioPriorityBar</a></strong> is an open source menu bar app. You put your devices in order and it "automatically switches to the highest-priority connected device". Put the monitor last. It needs macOS 13 or later.</li>
+        <li><strong><a href="https://github.com/deweller/switchaudio-osx">switchaudio-osx</a></strong> is an open source command line tool. <code>SwitchAudioSource -a</code> lists the devices and <code>SwitchAudioSource -s "device name"</code> selects one. It does not watch for changes, so it is for people who already run a script after wake. Its page lists macOS 10.7 to 11.2 as tested, so try it by hand first on a newer Mac.</li>
+      </ul>
+      <p>If you never use the monitor for sound, look in the monitor's own menu too. Turning its volume down does not take it off the Mac's list, but some monitors may have a setting that turns their audio off.</p>
+
+      <h2 id="missing">When the monitor's speakers disappear instead</h2>
+      <p>The opposite also happens. You want the sound on the monitor, and after sleep it is no longer on the list. In a <a href="https://forums.macrumors.com/threads/studio-display-audio-output.2418334/">2024 thread about a Studio Display</a>, the Mac mini went back to its built-in speakers after sleep until the cable was unplugged and plugged in again. Another cable did not fix it, and neither did keeping the Mac awake. A replacement display did.</p>
+      <p>So try the cable and a power cycle of the monitor first. If it keeps happening while the monitor is under warranty, ask for a replacement.</p>
+
+      <h2 id="volume">When the volume keys do nothing</h2>
+      <p>That can be a sign that the sound is going to the monitor. The maker of <a href="https://rogueamoeba.com/soundsource/">SoundSource</a>, a paid audio app, says that HDMI and DisplayPort outputs often do not support the volume keys on a Mac keyboard. Use the buttons on the monitor, or an app like that one, which makes the keys work with any output.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays does not read or change the sound output, and it will not switch it back after a reconnection. If sound is your only problem, you do not need it.</p>
+      <p>What it does is the other half of the same moment. When the monitors come back, it restores their arrangement, main display, resolution and refresh rate, and then puts each window back where it was. If your windows move at the same time as your sound, that part it can fix. The details are in <a href="fix-windows-moving-after-sleep.html">windows moving after sleep</a>.</p>
+      <p>It skips windows that are minimized, hidden or in full screen, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission (<a href="mac-accessibility-permission-window-apps.html">in a different list since macOS 27.3</a>), and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why does my Mac play sound through my monitor?</summary>
+          <p>A monitor connected by HDMI, DisplayPort or USB-C can also be a sound output. If the output you were using disconnects, macOS switches to another one that is available, and that can be the monitor.</p>
+        </details>
+        <details>
+          <summary>Why is there no sound at all after my Mac wakes up?</summary>
+          <p>Check which output is selected in System Settings, Sound. If it is a monitor with no speakers, or with its own volume at zero, you hear nothing. Select your speakers or headphones again.</p>
+        </details>
+        <details>
+          <summary>Can I stop macOS from choosing the monitor?</summary>
+          <p>We found no setting from Apple for that. A small app such as AudioPriorityBar can switch to the device you ranked highest, and a command line tool such as switchaudio-osx can set the output from a script.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays keep my sound output?</summary>
+          <p>No. It restores the display setup and the windows. It does not read or change the sound output.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
