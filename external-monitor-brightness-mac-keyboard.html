@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changing an external monitor's brightness from the Mac keyboard (2027)</title>
+  <meta name="description" content="Why the brightness keys do nothing on many external monitors, what DDC is, what MonitorControl, Lunar and BetterDisplay do about it, and what to check when they only dim the picture. Many Displays does not control brightness.">
+  <link rel="canonical" href="https://manydisplays.com/external-monitor-brightness-mac-keyboard.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Changing an external monitor&#x27;s brightness from the Mac keyboard">
+  <meta property="og:description" content="Why the brightness keys do nothing on many external monitors, what DDC is, and the apps that make them work.">
+  <meta property="og:url" content="https://manydisplays.com/external-monitor-brightness-mac-keyboard.html">
+  <meta property="og:image" content="https://manydisplays.com/assets/icon-1024.png">
+  <meta name="theme-color" content="#FFC94A">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do the brightness keys not work on my external monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple displays take brightness commands from macOS directly. Most other monitors use a different method called DDC, and you need an app that sends those commands."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a free app to change monitor brightness on a Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. MonitorControl is free and open source, and works with the brightness keys on an Apple keyboard. Lunar and BetterDisplay have free versions too, with some limits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the app only make the picture darker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is probably using software dimming because the DDC commands do not reach the monitor. A DisplayLink dock, some hubs, a TV or the HDMI port of some Macs can be the reason."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Many Displays change the brightness?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It restores the display setup and the windows after the monitors come back. It does not read or change the brightness."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Many Displays home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="196" height="34">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/manydisplays/manydisplays">Source</a>
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/checkout">Buy <span data-price>$19</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="prose">
+    <div class="narrow">
+      <h1>Changing an external monitor's brightness from the Mac keyboard</h1>
+      <p class="updated">1 January 2027 · Martín Acuña Lledó · Applies to macOS 13 Ventura through macOS 27</p>
+
+      <p class="lead">You press the brightness key and the MacBook screen changes, but the big monitor next to it does not. Nothing is broken. Most monitors need to be asked in a different way, and there are free apps that do it. Many Displays is not one of them.</p>
+
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#why">Why the keys only work on some displays</a></li>
+          <li><a href="#first">Check what macOS gives you first</a></li>
+          <li><a href="#apps">Apps that make the keys work</a></li>
+          <li><a href="#dim">When the app only dims the picture</a></li>
+          <li><a href="#none">Without an app</a></li>
+          <li><a href="#app">How Many Displays handles it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="why">Why the keys only work on some displays</h2>
+      <p>The MacBook screen and Apple's own monitors understand brightness commands from macOS. The <a href="https://lunar.fyi/faq">Lunar FAQ</a> lists the Studio Display, the Pro Display XDR and the LG UltraFine in that group.</p>
+      <p>Most other monitors listen to something else, called DDC. It is a way for a computer to send commands over the video cable, the same ones you give with the buttons on the monitor: brightness, contrast, volume, input. An app that speaks DDC changes the real backlight.</p>
+      <p>When DDC is not available, an app can still darken the image with software. The backlight stays as it was and only the picture gets darker. That helps at night, but it cannot make the monitor brighter than its current setting.</p>
+
+      <h2 id="first">Check what macOS gives you first</h2>
+      <p>Open System Settings, Displays, and select the monitor. If there is a Brightness slider for it, you do not need anything else. Apple's page on <a href="https://support.apple.com/guide/mac-help/mchlp2704/mac">display brightness</a> describes the keys and the slider. It does not say which external monitors they work with, and sends you to the documentation of your display.</p>
+
+      <h2 id="apps">Apps that make the keys work</h2>
+      <p>We have not tested these three for brightness. This is what their own pages say.</p>
+      <ul>
+        <li><strong><a href="https://github.com/MonitorControl/MonitorControl">MonitorControl</a></strong> is free and open source. It works with the brightness keys on an Apple keyboard, or with shortcuts you choose, and has sliders in the menu bar. It can also make the monitor follow the MacBook screen as the light in the room changes. On macOS 27 you need version 4.4.0 or later.</li>
+        <li><strong><a href="https://lunar.fyi/">Lunar</a></strong> has a free version with DDC and the brightness keys, limited to 100 adjustments a day. Lunar Pro costs $23 and removes the limit. It also adds modes that change the brightness by time, place or a light sensor.</li>
+        <li><strong><a href="https://github.com/waydabber/BetterDisplay">BetterDisplay</a></strong> includes DDC, sliders and keyboard shortcuts for brightness. Many of its features are free for non-business use, and Pro is $21.99. Check which macOS version each release needs, because the newest one asks for a recent system.</li>
+      </ul>
+      <p>If you only want the keys to work, start with MonitorControl. It asks for the Accessibility permission to use the Apple brightness keys, and you can skip it if you only use the sliders. That permission is <a href="mac-accessibility-permission-window-apps.html">in a different list since macOS 27.3</a>.</p>
+      <p>Use one of them at a time. Two apps answering to the same key will make it hard to know which one changed what.</p>
+
+      <h2 id="dim">When the app only dims the picture</h2>
+      <p>Then the DDC commands are probably not reaching the monitor. These are the cases the developers list:</p>
+      <ul>
+        <li><strong>The HDMI port on some Macs.</strong> MonitorControl cannot use DDC on the built-in HDMI port of M1 Macs, the entry level M2 Mac mini or the 2018 Intel Mac mini. Its README suggests USB-C instead, or BetterDisplay, which it says can do it on those Macs for free.</li>
+        <li><strong>A DisplayLink dock.</strong> DDC does not go through it on a Mac. More on those in <a href="displaylink-dock-mac-monitors-after-sleep.html">DisplayLink docks on a Mac</a>.</li>
+        <li><strong>A hub or adapter.</strong> A dock can pass the picture and block the commands, as the <a href="https://betterdisplay.pro/guide/faq/ddc/">BetterDisplay guide</a> says. Connect the monitor straight to the Mac to find out.</li>
+        <li><strong>A TV.</strong> Most do not support DDC.</li>
+        <li><strong>The monitor itself.</strong> Some use their own system, and MonitorControl names EIZO. Others have a setting that blocks DDC, so look for it in the monitor's menu.</li>
+      </ul>
+
+      <h2 id="none">Without an app</h2>
+      <p>Set the brightness once with the buttons on the monitor, at a level that works during the day. If the evenings are the problem, many monitors have picture modes you can switch between, and that takes fewer presses than the brightness menu. Night Shift changes the colour and not the brightness, as explained in <a href="night-shift-true-tone-external-monitor-mac.html">Night Shift and True Tone on an external monitor</a>.</p>
+
+      <h2 id="app">How Many Displays handles it</h2>
+      <p>It does not. Many Displays does not read or change the brightness, the contrast or the volume of a monitor, and it does not send DDC commands. If brightness is what you came for, use one of the apps above.</p>
+      <p>What it does is put things back when monitors disconnect and return, for example after sleep. It restores the arrangement, main display, resolution, refresh rate, rotation and HDR if macOS changed them, and then puts each window back where it was. It is a separate job, described in <a href="fix-windows-moving-after-sleep.html">windows moving after sleep</a>.</p>
+      <p>It skips windows that are minimized, hidden or in full screen, and it cannot move windows between Spaces since macOS 14.5. Many Displays is $19 one-time, needs macOS 13 or later and the Accessibility permission, and the free trial lasts 14 days, with no account and no card.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href="https://shop.manydisplays.com/download">Download the free trial</a>
+        <a class="btn btn-secondary" href="/">How it works</a>
+      </p>
+
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why do the brightness keys not work on my external monitor?</summary>
+          <p>Apple displays take brightness commands from macOS directly. Most other monitors use a different method called DDC, and you need an app that sends those commands.</p>
+        </details>
+        <details>
+          <summary>Is there a free app to change monitor brightness on a Mac?</summary>
+          <p>Yes. MonitorControl is free and open source, and works with the brightness keys on an Apple keyboard. Lunar and BetterDisplay have free versions too, with some limits.</p>
+        </details>
+        <details>
+          <summary>Why does the app only make the picture darker?</summary>
+          <p>It is probably using software dimming because the DDC commands do not reach the monitor. A DisplayLink dock, some hubs, a TV or the HDMI port of some Macs can be the reason.</p>
+        </details>
+        <details>
+          <summary>Does Many Displays change the brightness?</summary>
+          <p>No. It restores the display setup and the windows after the monitors come back. It does not read or change the brightness.</p>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+          <img src="assets/logo.svg" alt="Many Displays" width="150" height="26">
+        </picture>
+        <div>© <span data-year>2026</span> Many Displays.</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://shop.manydisplays.com/download">Download</a>
+        <a href="https://shop.manydisplays.com/checkout">Buy</a>
+        <a href="fix-windows-moving-after-sleep.html">Every fix</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://github.com/manydisplays/manydisplays">GitHub</a>
+        <a href="mailto:support@manydisplays.com">support@manydisplays.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script src="analytics.js"></script>
+</body>
+</html>
